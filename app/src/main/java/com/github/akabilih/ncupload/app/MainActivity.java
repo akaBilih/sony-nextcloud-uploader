@@ -110,6 +110,12 @@ public class MainActivity extends Activity {
         setAutoPowerOff(true);
     }
 
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        WifiRestore.restore(this);
+    }
+
     private void onNetworkState(NetworkInfo.DetailedState state) {
         switch (state) {
             case CONNECTING:

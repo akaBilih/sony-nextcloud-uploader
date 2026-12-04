@@ -29,6 +29,10 @@ Buttons: **ENTER** runs the probe again, **UP/DOWN** scroll, **MENU** opens the 
    `https://<host>/remote.php/dav/`. Press ENTER to probe again. Expect **[bc] OK** and **PROPFIND -> 401**.
 6. Send back `NextcloudSync/stage0-report.txt`.
 
+If installing with RELOADED (or its *Check camera*) fails with **Communication error 201: Error completed (SSL error)**:
+turn on airplane mode (or turn Wi-Fi off) on the camera, restart it, and try again. The camera's Wi-Fi being on
+breaks installs over USB. Since 0.0.3 the app puts Wi-Fi back the way it found it when you leave it.
+
 Optional, with adb (enable it in OpenMemories: Tweak):
 
 ```sh

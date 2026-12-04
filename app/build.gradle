@@ -20,8 +20,8 @@ android {
         minSdk 10        // RX100 V: Android 2.3.7 (to be confirmed in stage 0)
         //noinspection ExpiredTargetSdkVersion
         targetSdk 10
-        versionCode 2
-        versionName '0.0.2-stage0'
+        versionCode 3
+        versionName '0.0.3-stage0'
         buildConfigField 'long', 'BUILD_TIME', "${System.currentTimeMillis()}L"
     }
 
