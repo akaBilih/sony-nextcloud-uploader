@@ -49,8 +49,8 @@ public class MainActivity extends Activity {
             "https://valid-isrgrootx2.letsencrypt.org/",
             "# Must be REJECTED (expired certificate):",
             "https://expired-isrgrootx1.letsencrypt.org/",
-            "# Must be REJECTED (not a Let's Encrypt root):",
-            "https://www.google.com/",
+            "# Must be REJECTED (root not in the Mozilla store):",
+            "https://untrusted-root.badssl.com/",
     };
 
     private TextView status;
