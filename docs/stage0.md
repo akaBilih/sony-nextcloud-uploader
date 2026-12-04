@@ -86,7 +86,20 @@ Consequences for us:
   Certification Authority**, not Let's Encrypt. 0.0.5 bundles USERTrust RSA and ECC next to ISRG X1/X2.
 - RELOADED's "201 SSL error" came back once with airplane mode on; taking the **battery out** for 30 s fixed it.
 
-### Decision (2026-12-04)
+- **Correction (0.0.8):** the timings above came from `System.currentTimeMillis()`, and the camera's Android wall
+  clock jumps while the app runs (one run printed a 1,796,400,523,830 ms handshake). With a monotonic clock
+  (0.0.8), total times per probe on the camera were:
+
+  | URL | [native12] (TLS 1.2) | [bc] (TLS 1.3) |
+  |---|---|---|
+  | drive.monibifela.com | 5,374 ms | 1,012 ms |
+  | valid-isrgrootx1 | 6,961 ms | 1,410 ms |
+  | valid-isrgrootx2 | 3,147 ms | 2,747 ms |
+
+  So BouncyCastle with TLS 1.3 is **faster**, not slower; the ">10 s" and "428 ms" figures were wrong.
+  Expired and untrusted-root certificates were rejected by both.
+
+### Decision (2026-12-04, to be revisited with the 0.0.8 numbers)
 
 The uploader uses the platform TLS with TLS 1.2 forced on and our own validation as the main path
 (`SecureConnections`), and falls back to BouncyCastle only when the platform cannot negotiate. A rejected
