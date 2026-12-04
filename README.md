@@ -44,3 +44,7 @@ See [docs/stage0.md](docs/stage0.md) for what the app does and the test checklis
 ## License
 
 GPL-3.0-or-later, see [LICENSE](LICENSE). The bundled BouncyCastle (relocated under `com.github.akabilih.ncupload.bc`) keeps its own MIT-style licence, which is compatible with the GPL.
+
+The app icon is a simplified rendition of the Nextcloud logo, used only to show what the app connects to.
+Nextcloud and its logo are trademarks of Nextcloud GmbH; this is an unofficial app, not affiliated with or
+endorsed by Nextcloud. Check Nextcloud's trademark guidelines before publishing it (pmca-source / GitHub).
