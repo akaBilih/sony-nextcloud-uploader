@@ -11,7 +11,9 @@ if (keystoreFile.exists())
 
 android {
     namespace 'com.github.akabilih.ncupload.app'
-    compileSdk 34
+    compileSdk 35
+    // Use what the Visual Studio Android SDK already has (no platform 34 / build-tools 34 there)
+    buildToolsVersion '36.0.0'
 
     defaultConfig {
         applicationId 'com.github.akabilih.ncupload'

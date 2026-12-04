@@ -19,7 +19,7 @@ and copies the button scan codes from the framework's stubs.
 
 ## Build
 
-Needs JDK 17+ and the Android SDK (platform 34; AGP downloads build tools itself).
+Needs JDK 17–21 (Gradle 8.14 does not run on JDK 25) and the Android SDK with platform 35 and build-tools 36.0.0.
 
 ```sh
 ./tools/make-keystore.sh          # once: creates the release key + keystore.properties (never commit them)
