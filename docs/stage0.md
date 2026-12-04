@@ -70,7 +70,8 @@ Consequences for us:
 - APK 474 KB, one `classes.dex` with 4,312 methods after R8 (limit 65,536).
 - **The relocated BouncyCastle client runs on the camera's Dalvik:** `valid-isrgrootx1` and
   `valid-isrgrootx2` give **[bc] OK**; `expired-isrgrootx1` is rejected as expired; `www.google.com` is
-  rejected as not issued by a trusted root. Handshakes take a bit over 1 s.
+  rejected as not issued by a trusted root. Handshakes take **more than 10 s** each
+  (software crypto on the camera's CPU): too slow to ignore, to be looked at before stage 2.
 - **[system]** (the camera's own TLS) fails with `SSLHandshakeException` against the Let's Encrypt hosts;
   it accepts `www.google.com` with TLSv1 (~495 ms). Bundling BouncyCastle was the right call.
 - **Clock:** the Android system time is not the time set in the camera menu. The real time comes from
