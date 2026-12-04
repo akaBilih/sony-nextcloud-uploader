@@ -48,3 +48,17 @@ GPL-3.0-or-later, see [LICENSE](LICENSE). The bundled BouncyCastle (relocated un
 The app icon is a simplified rendition of the Nextcloud logo, used only to show what the app connects to.
 Nextcloud and its logo are trademarks of Nextcloud GmbH; this is an unofficial app, not affiliated with or
 endorsed by Nextcloud. Check Nextcloud's trademark guidelines before publishing it (pmca-source / GitHub).
+
+## Install with PMCA-RE RELOADED (app source)
+
+This repository is a RELOADED app source: [pmca-source.yaml](pmca-source.yaml) at the root describes the app,
+and [releases/releases.yaml](releases/releases.yaml) lists the published versions, newest first. The APKs are
+stored in `releases/`. Nothing is published yet: the stage builds are for testing only.
+
+The source only works from the public GitHub mirror (RELOADED reads sources from GitHub). The mirror must carry
+the topic `pmca-source`. In RELOADED: *Settings → App and plugin sources → add* `owner/repository`, or
+`pmca-console sources add owner/repository`. RELOADED remembers the signing certificate from the first download
+and checks it against `cert_sha256`; every version must be signed with the same key.
+
+To publish a version: copy the signed `app-release.apk` to `releases/nextcloud-sync-<version>.apk`, add an entry
+at the top of `releases/releases.yaml`, commit, and let the mirror sync.
