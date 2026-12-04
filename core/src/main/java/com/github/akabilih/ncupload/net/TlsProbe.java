@@ -86,19 +86,19 @@ public final class TlsProbe {
      * This is the main path since stage 0 (BouncyCastle handshakes take over 10 s on the camera).
      */
     void probeNative(Target t, Date now, Result r) {
-        long start = System.currentTimeMillis();
+        long start = Clock.ms();
         long[] tcp = {-1};
         long hs = -1, validation = -1, req = -1;
         NativeTlsConnection conn = null;
         try {
             conn = NativeTlsConnection.open(timed(tcp), t.host, t.port, trust, now, timeoutMs);
-            hs = System.currentTimeMillis() - start - tcp[0];
+            hs = Clock.ms() - start - tcp[0];
             validation = conn.getValidationMs();
             r.add("  [native12] OK " + conn.getProtocolVersion() + " " + conn.getCipherSuite() + " (handshake " + hs + " ms)");
             r.add("  [native12] chain: " + describeChain(conn.getServerChain()));
-            long q = System.currentTimeMillis();
+            long q = Clock.ms();
             propfind("native12", conn, t, r);
-            req = System.currentTimeMillis() - q;
+            req = Clock.ms() - q;
         } catch (CertificateValidationException e) {
             r.add("  [native12] CERT REJECTED: " + e.getMessage());
         } catch (Throwable e) {
@@ -114,13 +114,13 @@ public final class TlsProbe {
         headers.put("Depth", "0");
         headers.put("Content-Type", "application/xml; charset=utf-8");
         byte[] body = PROPFIND_BODY.getBytes("UTF-8");
-        long reqStart = System.currentTimeMillis();
+        long reqStart = Clock.ms();
         HttpClient.Response resp = HttpClient.exchange(conn, "PROPFIND", t.hostHeader(), t.path, headers,
                 new ByteArrayInputStream(body), body.length, 4096);
         String server = resp.headers.get("server");
         r.add("  [" + tag + "] PROPFIND " + t.path + " -> " + resp.status + " " + resp.reason
                 + (server != null ? " (server: " + server + ")" : "")
-                + " " + (System.currentTimeMillis() - reqStart) + " ms");
+                + " " + (Clock.ms() - reqStart) + " ms");
         if (resp.status == 401)
             r.add("  [" + tag + "] (401 is expected without login: TLS and HTTP work)");
         return resp.status;
@@ -128,7 +128,7 @@ public final class TlsProbe {
 
     /** (a) The platform TLS stack, for comparison only. Never used for real traffic. */
     void probeSystem(Target t, Result r) {
-        long start = System.currentTimeMillis();
+        long start = Clock.ms();
         Socket raw = null;
         SSLSocket ssl = null;
         try {
@@ -140,7 +140,7 @@ public final class TlsProbe {
             // On Android this is the real verifier. (On a desktop JVM it always says no; ignore it there.)
             boolean hostOk = HttpsURLConnection.getDefaultHostnameVerifier().verify(t.host, ssl.getSession());
             r.systemOk = hostOk;
-            r.add("  [system] OK " + proto + " " + suite + " (" + (System.currentTimeMillis() - start) + " ms)"
+            r.add("  [system] OK " + proto + " " + suite + " (" + (Clock.ms() - start) + " ms)"
                     + (hostOk ? "" : " BUT hostname check failed"));
         } catch (Throwable e) {
             r.add("  [system] FAIL " + describe(e));
@@ -152,29 +152,29 @@ public final class TlsProbe {
 
     /** (b) Our bundled BouncyCastle client: the fallback when the platform cannot negotiate. */
     void probeBc(Target t, Date now, Result r) {
-        long start = System.currentTimeMillis();
+        long start = Clock.ms();
         long[] tcp = {-1};
         long hs = -1, validation = -1, req = -1;
         BcTlsConnection conn = null;
         try {
             conn = BcTlsConnection.open(timed(tcp), t.host, t.port, trust, now, timeoutMs);
-            hs = System.currentTimeMillis() - start - tcp[0];
+            hs = Clock.ms() - start - tcp[0];
             r.bcHandshakeOk = true;
             r.bcValidated = true;
             r.add("  [bc] OK " + conn.getProtocolVersion() + " " + conn.getCipherSuite() + " (handshake " + hs + " ms)");
             r.add("  [bc] chain: " + describeChain(conn.getServerChain()));
 
             // BC validates inside the handshake; time a second run of the same validation to see its share.
-            long v = System.currentTimeMillis();
+            long v = Clock.ms();
             try {
                 new CertificateValidator(trust).validate(conn.getServerChain(), t.host, now);
             } catch (CertificateValidationException e) {
                 // cannot happen: the handshake already accepted this chain
             }
-            validation = System.currentTimeMillis() - v;
-            long q = System.currentTimeMillis();
+            validation = Clock.ms() - v;
+            long q = Clock.ms();
             r.bcHttpStatus = propfind("bc", conn, t, r);
-            req = System.currentTimeMillis() - q;
+            req = Clock.ms() - q;
         } catch (CertificateValidationException e) {
             r.bcHandshakeOk = true;
             r.add("  [bc] CERT REJECTED: " + e.getMessage());
@@ -190,9 +190,9 @@ public final class TlsProbe {
     private Connector timed(final long[] tcpMs) {
         return new Connector() {
             public Socket connect(String host, int port, int timeout) throws IOException {
-                long s = System.currentTimeMillis();
+                long s = Clock.ms();
                 Socket sock = connector.connect(host, port, timeout);
-                tcpMs[0] = System.currentTimeMillis() - s;
+                tcpMs[0] = Clock.ms() - s;
                 return sock;
             }
         };
@@ -201,7 +201,7 @@ public final class TlsProbe {
     /** Always printed, also after a failure; "-" marks a phase that was not reached. */
     private static String times(String tag, long tcp, long handshake, long validation, long request, long start) {
         return "  [" + tag + "] times ms: tcp " + ms(tcp) + ", TLS handshake " + ms(handshake) + " (validation ~"
-                + ms(validation) + "), PROPFIND " + ms(request) + ", total " + (System.currentTimeMillis() - start);
+                + ms(validation) + "), PROPFIND " + ms(request) + ", total " + (Clock.ms() - start);
     }
 
     private static String ms(long v) {

@@ -56,14 +56,14 @@ public final class NativeTlsConnection implements HttpClient.Transport {
                 } catch (IOException e) {
                     throw new CertificateException("Unreadable certificate: " + e.getMessage());
                 }
-                long vStart = System.currentTimeMillis();
+                long vStart = Clock.ms();
                 try {
                     validator.validate(seen, host, now);
                 } catch (CertificateValidationException e) {
                     rejected[0] = e;
                     throw new CertificateException(e.getMessage());
                 } finally {
-                    validationMs[0] = System.currentTimeMillis() - vStart;
+                    validationMs[0] = Clock.ms() - vStart;
                 }
             }
 
