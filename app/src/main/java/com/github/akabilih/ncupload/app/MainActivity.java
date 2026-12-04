@@ -9,12 +9,14 @@ import android.net.NetworkInfo;
 import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
 import android.os.Bundle;
+import android.os.Environment;
 import android.os.Handler;
 import android.text.format.Formatter;
 import android.view.KeyEvent;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import com.github.akabilih.ncupload.media.MediaScanner;
 import com.github.akabilih.ncupload.net.Connector;
 import com.github.akabilih.ncupload.net.TlsProbe;
 import com.github.akabilih.ncupload.net.TrustStore;
@@ -29,8 +31,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Stage 0: show device facts, bring up Wi-Fi and run the TLS probe against the URLs in
- * NextcloudSync/probe-urls.txt. Everything is also written to NextcloudSync/stage0-report.txt.
+ * Stage 1: show device facts, bring up Wi-Fi and do a dry run: scan the card's photos and videos, read their capture
+ * dates and show what would be uploaded, by day (NextcloudSync/stage1-report.txt). Nothing is uploaded or changed.
+ * ENTER still runs the stage 0 TLS probe against NextcloudSync/probe-urls.txt (NextcloudSync/stage0-report.txt).
  */
 public class MainActivity extends Activity {
     // Camera button scan codes (com.sony.scalar.sysutil.ScalarInput), copied so we need no Sony stubs.
@@ -62,6 +65,7 @@ public class MainActivity extends Activity {
     private WifiManager wifi;
     private BroadcastReceiver networkReceiver;
     private boolean probeRunning;
+    private boolean scanRunning;
     private boolean probedThisConnection;
     private boolean inWifiSettings;
 
@@ -88,6 +92,7 @@ public class MainActivity extends Activity {
         DeviceReport.collect(this, lines);
         for (String l : lines)
             append(l);
+        startScan();
     }
 
     @Override
@@ -127,10 +132,6 @@ public class MainActivity extends Activity {
             case CONNECTED:
                 WifiInfo info = wifi.getConnectionInfo();
                 setStatus("Connected to " + info.getSSID() + " (" + Formatter.formatIpAddress(info.getIpAddress()) + ")");
-                if (!probedThisConnection) {
-                    probedThisConnection = true;
-                    startProbe();
-                }
                 break;
             case DISCONNECTED:
                 probedThisConnection = false;
@@ -142,6 +143,66 @@ public class MainActivity extends Activity {
             default:
                 break;
         }
+    }
+
+    /** Stage 1 dry run. Read-only: lists folders and reads file headers. */
+    private void startScan() {
+        if (scanRunning)
+            return;
+        scanRunning = true;
+        final File card = Environment.getExternalStorageDirectory();
+        final String state = Environment.getExternalStorageState();
+        final int offset = CameraClock.offsetMinutes();
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                final List<String> fileLines = new ArrayList<String>();
+                try {
+                    postAppend("== Stage 1: dry run (nothing is uploaded or changed)");
+                    postAppend("Card: " + card + " (" + state + ")");
+                    if (!Environment.MEDIA_MOUNTED.equals(state) && !Environment.MEDIA_MOUNTED_READ_ONLY.equals(state)) {
+                        postAppend("No memory card: nothing to scan.");
+                        postStatus("No memory card. Insert one and reopen the app. (ENTER: TLS probe)");
+                        return;
+                    }
+                    postStatus("Scanning the card...");
+                    MediaScanner.Result r = new MediaScanner(offset).scan(card);
+                    int[] kinds = new int[3];
+                    long bytes = 0;
+                    java.util.Map<String, Integer> sources = new java.util.TreeMap<String, Integer>();
+                    for (MediaScanner.Item it : r.items) {
+                        kinds[it.kind.ordinal()]++;
+                        bytes += it.size;
+                        Integer c = sources.get(it.dateSource);
+                        sources.put(it.dateSource, c == null ? 1 : c + 1);
+                        fileLines.add((it.captured == null ? "unknown            " : it.captured) + "  " + it.kind
+                                + "  " + MediaScanner.mb(it.size) + "  " + it.dateSource + "  " + it.file.getPath());
+                    }
+                    postAppend("Folders: " + (r.rootsFound.isEmpty() ? "none of " + DeviceReport.join(MediaScanner.ROOTS)
+                            : DeviceReport.join(r.rootsFound.toArray(new String[0]))));
+                    postAppend("Found " + r.items.size() + " files: " + kinds[0] + " JPG, " + kinds[1] + " ARW, " + kinds[2]
+                            + " video, " + MediaScanner.mb(bytes) + " (scan " + r.millis + " ms)");
+                    postAppend("Dates from: " + sources);
+                    if (!r.skipped.isEmpty())
+                        postAppend("Other files (ignored): " + r.skipped);
+                    postAppend("== Would upload, by day (camera local time)");
+                    for (String l : MediaScanner.summaryByDay(r.items))
+                        postAppend(l);
+                    postStatus("Dry run done: " + r.items.size() + " files. Report: NextcloudSync/stage1-report.txt  (ENTER: TLS probe)");
+                } catch (Throwable e) {
+                    postAppend("Scan crashed: " + e);
+                    Logger.error("Scan crashed: " + e);
+                } finally {
+                    handler.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            scanRunning = false;
+                            writeReport("stage1-report.txt", fileLines);
+                        }
+                    });
+                }
+            }
+        }).start();
     }
 
     private void startProbe() {
@@ -176,7 +237,7 @@ public class MainActivity extends Activity {
                         @Override
                         public void run() {
                             probeRunning = false;
-                            writeReport();
+                            writeReport("stage0-report.txt", null);
                         }
                     });
                 }
@@ -212,12 +273,18 @@ public class MainActivity extends Activity {
         return urls;
     }
 
-    private void writeReport() {
+    /** Writes everything shown so far, plus optional extra lines (the full file list), to the card. */
+    private void writeReport(String name, List<String> extra) {
         try {
             Logger.dir().mkdirs();
-            PrintWriter w = new PrintWriter(new FileWriter(new File(Logger.dir(), "stage0-report.txt")));
+            PrintWriter w = new PrintWriter(new FileWriter(new File(Logger.dir(), name)));
             for (String l : report)
                 w.println(l);
+            if (extra != null && !extra.isEmpty()) {
+                w.println("== Files (capture time, kind, size, date source, path)");
+                for (String l : extra)
+                    w.println(l);
+            }
             w.close();
         } catch (IOException e) {
             append("Could not write report: " + e);
