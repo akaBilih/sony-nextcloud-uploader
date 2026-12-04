@@ -20,8 +20,8 @@ android {
         minSdk 10        // RX100 V runs Android 4.1.2 / API 16 (verified in stage 0); 10 kept for now
         //noinspection ExpiredTargetSdkVersion
         targetSdk 10
-        versionCode 3
-        versionName '0.0.3-stage0'
+        versionCode 4
+        versionName '0.0.4-stage0'
         buildConfigField 'long', 'BUILD_TIME', "${System.currentTimeMillis()}L"
     }
 

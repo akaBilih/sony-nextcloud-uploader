@@ -44,6 +44,7 @@ public class MainActivity extends Activity {
 
     static final String[] DEFAULT_URLS = {
             "# One https URL per line. Add your Nextcloud, e.g. https://cloud.example.org/remote.php/dav/",
+            "https://drive.monibifela.com/remote.php/dav/",
             "https://valid-isrgrootx1.letsencrypt.org/",
             "https://valid-isrgrootx2.letsencrypt.org/",
             "# Must be REJECTED (expired certificate):",

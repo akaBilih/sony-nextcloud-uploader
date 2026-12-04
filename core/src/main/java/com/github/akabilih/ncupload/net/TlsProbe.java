@@ -20,7 +20,8 @@ import javax.net.ssl.SSLSocketFactory;
 /**
  * Stage 0 probe: for one https URL, try
  * (a) the platform's own TLS stack (javax.net.ssl), only for reference, and
- * (b) our bundled BouncyCastle client: handshake, certificate validation and a PROPFIND request.
+ * (b) our bundled BouncyCastle client: handshake, certificate validation and a PROPFIND request, and
+ * (c) the platform TLS stack with TLS 1.2 forced on and our certificate validation (experiment).
  * Results are plain text lines for the camera screen and the report file.
  */
 public final class TlsProbe {
@@ -75,8 +76,52 @@ public final class TlsProbe {
         Result r = new Result();
         r.add("== " + t.url);
         probeSystem(t, r);
+        probeNative(t, now, r);
         probeBc(t, now, r);
         return r;
+    }
+
+    /**
+     * (c) Experiment: the platform TLS stack (native, fast) with TLS 1.2 switched on and our own
+     * certificate validation. If it works, it may replace BouncyCastle, whose handshake is slow on the camera.
+     */
+    void probeNative(Target t, Date now, Result r) {
+        long start = System.currentTimeMillis();
+        long[] tcp = new long[1];
+        NativeTlsConnection conn = null;
+        try {
+            conn = NativeTlsConnection.open(timed(tcp), t.host, t.port, trust, now, timeoutMs);
+            long hs = System.currentTimeMillis() - start - tcp[0];
+            r.add("  [native12] OK " + conn.getProtocolVersion() + " " + conn.getCipherSuite() + " (handshake " + hs + " ms)");
+            r.add("  [native12] chain: " + describeChain(conn.getServerChain()));
+            long req = System.currentTimeMillis();
+            propfind("native12", conn, t, r);
+            r.add(times("native12", tcp[0], hs, conn.getValidationMs(), System.currentTimeMillis() - req, start));
+        } catch (CertificateValidationException e) {
+            r.add("  [native12] CERT REJECTED: " + e.getMessage() + " (" + (System.currentTimeMillis() - start) + " ms)");
+        } catch (Throwable e) {
+            r.add("  [native12] FAIL " + describe(e) + " (" + (System.currentTimeMillis() - start) + " ms)");
+        } finally {
+            if (conn != null)
+                conn.close();
+        }
+    }
+
+    private static int propfind(String tag, HttpClient.Transport conn, Target t, Result r) throws IOException {
+        Map<String, String> headers = new LinkedHashMap<String, String>();
+        headers.put("Depth", "0");
+        headers.put("Content-Type", "application/xml; charset=utf-8");
+        byte[] body = PROPFIND_BODY.getBytes("UTF-8");
+        long reqStart = System.currentTimeMillis();
+        HttpClient.Response resp = HttpClient.exchange(conn, "PROPFIND", t.hostHeader(), t.path, headers,
+                new ByteArrayInputStream(body), body.length, 4096);
+        String server = resp.headers.get("server");
+        r.add("  [" + tag + "] PROPFIND " + t.path + " -> " + resp.status + " " + resp.reason
+                + (server != null ? " (server: " + server + ")" : "")
+                + " " + (System.currentTimeMillis() - reqStart) + " ms");
+        if (resp.status == 401)
+            r.add("  [" + tag + "] (401 is expected without login: TLS and HTTP work)");
+        return resp.status;
     }
 
     /** (a) The platform TLS stack, for comparison only. Never used for real traffic. */
@@ -106,29 +151,27 @@ public final class TlsProbe {
     /** (b) Our own BouncyCastle client: what the uploader will really use. */
     void probeBc(Target t, Date now, Result r) {
         long start = System.currentTimeMillis();
+        long[] tcp = new long[1];
         BcTlsConnection conn = null;
         try {
-            conn = BcTlsConnection.open(connector, t.host, t.port, trust, now, timeoutMs);
-            long hs = System.currentTimeMillis() - start;
+            conn = BcTlsConnection.open(timed(tcp), t.host, t.port, trust, now, timeoutMs);
+            long hs = System.currentTimeMillis() - start - tcp[0];
             r.bcHandshakeOk = true;
             r.bcValidated = true;
             r.add("  [bc] OK " + conn.getProtocolVersion() + " " + conn.getCipherSuite() + " (handshake " + hs + " ms)");
             r.add("  [bc] chain: " + describeChain(conn.getServerChain()));
 
-            Map<String, String> headers = new LinkedHashMap<String, String>();
-            headers.put("Depth", "0");
-            headers.put("Content-Type", "application/xml; charset=utf-8");
-            byte[] body = PROPFIND_BODY.getBytes("UTF-8");
-            long reqStart = System.currentTimeMillis();
-            HttpClient.Response resp = HttpClient.exchange(conn, "PROPFIND", t.hostHeader(), t.path, headers,
-                    new ByteArrayInputStream(body), body.length, 4096);
-            r.bcHttpStatus = resp.status;
-            String server = resp.headers.get("server");
-            r.add("  [bc] PROPFIND " + t.path + " -> " + resp.status + " " + resp.reason
-                    + (server != null ? " (server: " + server + ")" : "")
-                    + " " + (System.currentTimeMillis() - reqStart) + " ms");
-            if (resp.status == 401)
-                r.add("  [bc] (401 is expected without login: TLS and HTTP work)");
+            // BC validates inside the handshake; time a second run of the same validation to see its share.
+            long v = System.currentTimeMillis();
+            try {
+                new CertificateValidator(trust).validate(conn.getServerChain(), t.host, now);
+            } catch (CertificateValidationException e) {
+                // cannot happen: the handshake already accepted this chain
+            }
+            long validation = System.currentTimeMillis() - v;
+            long req = System.currentTimeMillis();
+            r.bcHttpStatus = propfind("bc", conn, t, r);
+            r.add(times("bc", tcp[0], hs, validation, System.currentTimeMillis() - req, start));
         } catch (CertificateValidationException e) {
             r.bcHandshakeOk = true;
             r.add("  [bc] CERT REJECTED: " + e.getMessage());
@@ -138,6 +181,23 @@ public final class TlsProbe {
             if (conn != null)
                 conn.close();
         }
+    }
+
+    /** Wraps the connector to measure the plain TCP connect time. */
+    private Connector timed(final long[] tcpMs) {
+        return new Connector() {
+            public Socket connect(String host, int port, int timeout) throws IOException {
+                long s = System.currentTimeMillis();
+                Socket sock = connector.connect(host, port, timeout);
+                tcpMs[0] = System.currentTimeMillis() - s;
+                return sock;
+            }
+        };
+    }
+
+    private static String times(String tag, long tcp, long handshake, long validation, long request, long start) {
+        return "  [" + tag + "] times ms: tcp " + tcp + ", TLS handshake " + handshake + " (validation ~" + validation
+                + "), PROPFIND " + request + ", total " + (System.currentTimeMillis() - start);
     }
 
     static String describeChain(List<X509CertificateHolder> chain) {
