@@ -40,3 +40,7 @@ NCUPLOAD_TEST_URL=https://your.nextcloud/remote.php/dav/ ./gradlew -PnoAndroid :
 ## Stage 0 on the camera
 
 See [docs/stage0.md](docs/stage0.md) for what the app does and the test checklist.
+
+## License
+
+GPL-3.0-or-later, see [LICENSE](LICENSE). The bundled BouncyCastle (relocated under`n`com.github.akabilih.ncupload.bc`) keeps its own MIT-style licence, which is compatible with the GPL.
