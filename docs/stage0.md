@@ -63,5 +63,21 @@ Consequences for us:
 - With only the Let's Encrypt roots, other chains are rejected ("Not issued by a trusted root").
 - The app compiles against the Android 2.3.3 (API 10) API.
 
-Still to confirm on the camera: everything in the brief's "Unverified" list, the APK size, the dex
-method count after R8, and whether BouncyCastle runs on the camera's Dalvik.
+## Verified on the camera (RX100 V, 2026-12-04, app 0.0.3)
+
+- **Android 4.1.2, API 16**, not 2.3 as assumed (`Build: sony / ScalarA / dslr-diadem`, build 93).
+  minSdk 10 still works; raising it to 16 is possible but not done yet.
+- APK 474 KB, one `classes.dex` with 4,312 methods after R8 (limit 65,536).
+- **The relocated BouncyCastle client runs on the camera's Dalvik:** `valid-isrgrootx1` and
+  `valid-isrgrootx2` give **[bc] OK**; `expired-isrgrootx1` is rejected as expired; `www.google.com` is
+  rejected as not issued by a trusted root. Handshakes take a bit over 1 s.
+- **[system]** (the camera's own TLS) fails with `SSLHandshakeException` against the Let's Encrypt hosts;
+  it accepts `www.google.com` with TLSv1 (~495 ms). Bundling BouncyCastle was the right call.
+- **Clock:** the Android system time is not the time set in the camera menu. The real time comes from
+  `com.sony.scalar.sysutil.TimeUtil` (see `CameraClock`).
+- **Wi-Fi left on breaks installs over USB:** RELOADED fails with "Communication error 201: Error
+  completed (SSL error)". Airplane mode + restart fixes it; since 0.0.3 the app restores the Wi-Fi state on exit.
+- **Without a memory card** the app falls back to its built-in URL list and cannot write the report or the log.
+
+Still to confirm: a probe against my Nextcloud (needs a card or a built-in URL), the DCIM path and which
+files are reachable, and whether the app can run in the background.
