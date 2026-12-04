@@ -69,8 +69,8 @@ public final class CertificateValidator {
                 return;
 
             // Signed directly by one of our roots?
-            for (X509CertificateHolder anchor : trustStore.getAnchors()) {
-                if (anchor.getSubject().equals(cert.getIssuer()) && signedBy(cert, anchor)) {
+            for (X509CertificateHolder anchor : trustStore.candidatesFor(cert.getIssuer())) {
+                if (signedBy(cert, anchor)) {
                     if (!anchor.isValidOn(now))
                         throw new CertificateValidationException("Trusted root " + cn(anchor.getSubject()) + " has expired, or the camera clock is wrong");
                     return;
@@ -92,7 +92,7 @@ public final class CertificateValidator {
     private boolean isAnchor(X509CertificateHolder cert) {
         try {
             byte[] encoded = cert.getEncoded();
-            for (X509CertificateHolder anchor : trustStore.getAnchors())
+            for (X509CertificateHolder anchor : trustStore.candidatesFor(cert.getSubject()))
                 if (Arrays.equals(encoded, anchor.getEncoded()))
                     return true;
         } catch (java.io.IOException e) {

@@ -1,0 +1,6 @@
+# Mozilla root store via curl's cacert.pem, data as of: 
+# <sha256(subject)>  <notAfter>  <subject>
+f6db2fbd9dd85d9259ddb3c6de7d7b2fec3f3e0cef1761bcbf3320571e2d30f8  2035-06-04  CN=ISRG Root X1, O=Internet Security Research Group, C=US
+74d0322c9c0b177966cfa1bf6ca9a42caf69170366bee3198653dd7972c484ab  2040-09-17  CN=ISRG Root X2, O=Internet Security Research Group, C=US
+e65901f5fcfc65adf59eebbee3d8f702a5f4fb944f2c5802166bc8bc74c87855  2038-01-19  CN=USERTrust RSA Certification Authority, O=The USERTRUST Network, L=Jersey City, S=New Jersey, C=US
+56bdb66f422bf34749590f21f227de10933315224b7b3d8f77bf8b4182146faf  2038-01-19  CN=USERTrust ECC Certification Authority, O=The USERTRUST Network, L=Jersey City, S=New Jersey, C=US
