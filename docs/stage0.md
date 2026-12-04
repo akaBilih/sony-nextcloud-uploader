@@ -1,0 +1,63 @@
+# Stage 0: feasibility spike
+
+## What the app does
+
+1. Shows device facts: Android version and API level, ABI, VM, Sony model / firmware / platform,
+   camera clock and time zone, the platform's TLS protocols, and what is on the card
+   (file counts per extension under `DCIM`, `PRIVATE`, `MP_ROOT`, `AVCHD`, `M4ROOT`; names only).
+2. Turns on Wi-Fi and waits for the camera to join one of its saved networks.
+3. For every URL in `NextcloudSync/probe-urls.txt` on the card (created with defaults on first run):
+   - **[system]** handshake with the camera's own TLS stack, for reference only;
+   - **[bc]** handshake with the bundled BouncyCastle client, full certificate validation against the
+     bundled ISRG Root X1/X2, then an unauthenticated `PROPFIND` (a 401 from Nextcloud means it all works).
+4. Writes everything to `NextcloudSync/stage0-report.txt` and `NextcloudSync/LOG.TXT`.
+
+Buttons: **ENTER** runs the probe again, **UP/DOWN** scroll, **MENU** opens the camera's Wi-Fi settings,
+**TRASH** exits.
+
+## Checklist on the camera
+
+1. Set the camera's date and time correctly (certificate checks depend on it).
+2. Build and install (see README), then open *Nextcloud Sync* from the camera's application list.
+3. If it stays on "Turning on Wi-Fi...", press MENU, join your Wi-Fi (or phone hotspot), go back.
+4. Wait for "Done". Expected results with the default URLs:
+   - `valid-isrgrootx1` and `valid-isrgrootx2`: **[bc] OK**, then a PROPFIND status (405/200/etc. is fine).
+   - `expired-isrgrootx1`: **[bc] CERT REJECTED ... has expired**.
+   - `www.google.com`: **[bc] CERT REJECTED: Not issued by a trusted root**.
+   - Whatever **[system]** says is just for comparison.
+5. Connect the card (or use adb) and edit `NextcloudSync/probe-urls.txt`: add your Nextcloud as
+   `https://<host>/remote.php/dav/`. Press ENTER to probe again. Expect **[bc] OK** and **PROPFIND -> 401**.
+6. Send back `NextcloudSync/stage0-report.txt`.
+
+Optional, with adb (enable it in OpenMemories: Tweak):
+
+```sh
+adb shell getprop ro.build.version.release
+adb shell getprop ro.build.version.sdk
+adb logcat -d | grep -i -E 'ncupload|AndroidRuntime' | tail -50   # if the app crashes
+```
+
+## What the reference apps do (summary)
+
+| | Wi-Fi | Files | HTTP |
+|---|---|---|---|
+| **ma1co/PMCADemo** | `WifiManager.setWifiEnabled(true)`, listens to `NETWORK_STATE_CHANGED`; the camera joins a saved network. Wi-Fi settings via intent `com.sony.scalar.app.wifisettings.WifiSettings`. Disables auto power-off with the `DAConnectionManagerService.apo` broadcast. | Framework `MediaManager` (Sony `AvindexStore`) | NanoHTTPD server; `WebView` for browsing |
+| **schnatterer/pmcaFilesystemServer** | Same pattern as PMCADemo | Plain filesystem, the whole card | NanoHTTPD, **no authentication** (what we must not do) |
+| **LubikR/SynologyUploader** | Assumes the camera is already connected | `MediaManager.queryImages()` + `ImageInfo.getFullImage()`: **JPEG only**, `getFullImage()` returns null for RAW | `HttpURLConnection`, multipart, chunked streaming. HTTPS with hostname check **disabled** |
+| **Bostwickenator/STGUploader** | Same as PMCADemo | `MediaManager` | Google API client libraries (heavy) |
+
+Consequences for us:
+
+- RAW (ARW) and video are not reachable through the framework's `ImageInfo`, so stage 1 will most likely
+  scan the filesystem directly (paths confirmed by this stage's storage listing).
+- None of the existing apps validates TLS properly; ours does, with BouncyCastle.
+
+## Verified so far (on a desktop JVM, before the camera)
+
+- The relocated BouncyCastle client negotiates TLS 1.3, validates a real chain
+  (`repo1.maven.org <- WE1 <- GTS Root R4`, ECDSA) and speaks HTTP over it.
+- With only the Let's Encrypt roots, other chains are rejected ("Not issued by a trusted root").
+- The app compiles against the Android 2.3.3 (API 10) API.
+
+Still to confirm on the camera: everything in the brief's "Unverified" list, the APK size, the dex
+method count after R8, and whether BouncyCastle runs on the camera's Dalvik.

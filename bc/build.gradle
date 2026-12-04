@@ -1,0 +1,40 @@
+// Repackages BouncyCastle's lightweight crypto, PKIX and TLS code under our own package name.
+// We use the "jdk15to18" artifacts because they avoid Java 9+ APIs, which matters on Android 2.3.
+plugins {
+    id 'java-library'
+    id 'com.gradleup.shadow'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+dependencies {
+    implementation "org.bouncycastle:bcprov-jdk15to18:${bcVersion}"
+    implementation "org.bouncycastle:bcutil-jdk15to18:${bcVersion}"
+    implementation "org.bouncycastle:bcpkix-jdk15to18:${bcVersion}"
+    implementation "org.bouncycastle:bctls-jdk15to18:${bcVersion}"
+}
+
+shadowJar {
+    archiveClassifier = ''
+    relocate 'org.bouncycastle', bcRelocatedPackage
+    // Signature files of the original jars are invalid after relocation; the JCA/JSSE provider
+    // registrations are unused (we only use the low-level API).
+    exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', 'META-INF/*.EC'
+    exclude 'META-INF/versions/**'
+    exclude 'META-INF/services/**'
+    exclude 'META-INF/*.LIST', 'META-INF/MANIFEST.MF'
+}
+
+// Other modules consume the relocated jar, not the original classes.
+configurations {
+    relocated {
+        canBeConsumed = true
+        canBeResolved = false
+    }
+}
+artifacts {
+    relocated(shadowJar)
+}

@@ -1,0 +1,42 @@
+# Sony Nextcloud Uploader
+
+A PlayMemories Camera App (PMCA) for the Sony RX100 V (DSC-RX100M5) that uploads photos to Nextcloud
+by date-range rules. See [CLAUDE.md](CLAUDE.md) for the full brief and the stage plan.
+
+**Current state: stage 0 (feasibility spike).** The app only reports facts about the camera and tests
+TLS connections. It reads nothing from your photos and uploads nothing.
+
+## Layout
+
+| Module | What it is |
+|---|---|
+| `bc/`   | BouncyCastle (`*-jdk15to18`, crypto + PKIX + TLS) repackaged to `com.github.akabilih.ncupload.bc` so the camera's old built-in copy can't shadow it |
+| `core/` | Plain Java, runs on a desktop JVM too: BouncyCastle TLS connection, certificate validation, a tiny HTTP/1.1 client, the TLS probe |
+| `app/`  | The Android app for the camera |
+
+No OpenMemories: Framework dependency yet: stage 0 calls the two Sony classes it needs by reflection,
+and copies the button scan codes from the framework's stubs.
+
+## Build
+
+Needs JDK 17+ and the Android SDK (platform 34; AGP downloads build tools itself).
+
+```sh
+./tools/make-keystore.sh          # once: creates the release key + keystore.properties (never commit them)
+./gradlew :app:assembleRelease    # prints APK size, dex method count and whether a v1 signature is present
+pmca-console install --apk app/build/outputs/apk/release/app-release.apk
+```
+
+Without `keystore.properties` the release APK is unsigned. Don't install a debug-signed build with
+RELOADED: it pins the first certificate it sees, and later release builds would be refused.
+
+Desktop-only checks (no Android SDK needed):
+
+```sh
+./gradlew -PnoAndroid :core:test                 # unit tests + live probe against valid-isrgrootx1.letsencrypt.org
+NCUPLOAD_TEST_URL=https://your.nextcloud/remote.php/dav/ ./gradlew -PnoAndroid :core:test
+```
+
+## Stage 0 on the camera
+
+See [docs/stage0.md](docs/stage0.md) for what the app does and the test checklist.

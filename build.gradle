@@ -1,0 +1,10 @@
+plugins {
+    id 'com.gradleup.shadow' version '8.3.9' apply false
+}
+
+ext {
+    bcVersion = '1.87'
+    // Android 2.3 ships an old, stripped org.bouncycastle on its boot classpath, which would win over
+    // ours. Everything from BouncyCastle is moved into this package instead.
+    bcRelocatedPackage = 'com.github.akabilih.ncupload.bc'
+}

@@ -1,0 +1,103 @@
+plugins {
+    id 'com.android.application' version '8.7.3'
+}
+
+// Release signing key. RELOADED pins the certificate of the first APK you install, so every build
+// must use the same key: create it once with tools/make-keystore.sh and keep it safe (never commit it).
+def keystoreProps = new Properties()
+def keystoreFile = rootProject.file('keystore.properties')
+if (keystoreFile.exists())
+    keystoreFile.withInputStream { keystoreProps.load(it) }
+
+android {
+    namespace 'com.github.akabilih.ncupload.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.github.akabilih.ncupload'
+        minSdk 10        // RX100 V: Android 2.3.7 (to be confirmed in stage 0)
+        //noinspection ExpiredTargetSdkVersion
+        targetSdk 10
+        versionCode 1
+        versionName '0.0.1-stage0'
+        buildConfigField 'long', 'BUILD_TIME', "${System.currentTimeMillis()}L"
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    signingConfigs {
+        release {
+            if (keystoreFile.exists()) {
+                storeFile rootProject.file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+            // The cameras only understand the old JAR (v1) signature.
+            enableV1Signing true
+            enableV2Signing false
+            enableV3Signing false
+            enableV4Signing false
+        }
+    }
+
+    buildTypes {
+        release {
+            // Shrinking is required: BouncyCastle alone is over the 65k dex method limit,
+            // and Android 2.3 has no reliable multidex.
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (keystoreFile.exists())
+                signingConfig signingConfigs.release
+        }
+        debug {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    implementation project(':core')
+}
+
+// Prints APK size and the dex method count (limit 65536) after a build: ./gradlew :app:assembleRelease
+afterEvaluate {
+    ['Debug', 'Release'].each { variant ->
+        def task = tasks.register("dexReport${variant}") {
+            doLast {
+                def dir = layout.buildDirectory.dir("outputs/apk/${variant.toLowerCase()}").get().asFile
+                dir.listFiles().findAll { it.name.endsWith('.apk') }.each { apk ->
+                    def zip = new java.util.zip.ZipFile(apk)
+                    try {
+                        def dexes = zip.entries().toList().findAll { it.name ==~ /classes\d*\.dex/ }
+                        dexes.each { e ->
+                            def bytes = zip.getInputStream(e).bytes
+                            def buf = java.nio.ByteBuffer.wrap(bytes).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+                            println "${apk.name}: ${apk.length().intdiv(1024)} KB, ${e.name}: ${buf.getInt(0x58)} methods, ${buf.getInt(0x50)} fields"
+                        }
+                        if (dexes.size() > 1)
+                            println "WARNING: more than one dex file; Android 2.3 will not load the extra ones"
+                        def signed = zip.entries().toList().any { it.name ==~ /META-INF\/.*\.(RSA|EC|DSA)/ }
+                        println "v1 (JAR) signature present: ${signed}"
+                    } finally {
+                        zip.close()
+                    }
+                }
+            }
+        }
+        tasks.named("assemble${variant}").configure { finalizedBy task }
+    }
+}
