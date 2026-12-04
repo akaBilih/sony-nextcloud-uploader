@@ -12,8 +12,3 @@
 # date: 2026-12-31
 # desc: First public version
 # ---
-
-version: "0.0.6"
-url: https://raw.githubusercontent.com/akaBilih/sony-nextcloud-uploader/main/releases/nextcloud-sync-0.0.6.apk
-date: 2026-12-04
-desc: Test build (stage 0) - TLS probe only, uploads nothing
