@@ -21,7 +21,7 @@ import javax.net.ssl.SSLSocketFactory;
  * Stage 0 probe: for one https URL, try
  * (a) the platform's own TLS stack (javax.net.ssl), only for reference, and
  * (b) our bundled BouncyCastle client: handshake, certificate validation and a PROPFIND request, and
- * (c) the platform TLS stack with TLS 1.2 forced on and our certificate validation (experiment).
+ * (c) the platform TLS stack with TLS 1.2 forced on and our certificate validation (the fallback).
  * Results are plain text lines for the camera screen and the report file.
  */
 public final class TlsProbe {
@@ -82,8 +82,8 @@ public final class TlsProbe {
     }
 
     /**
-     * (c) The platform TLS stack (native, fast) with TLS 1.2 switched on and our own certificate validation.
-     * This is the main path since stage 0 (BouncyCastle handshakes take over 10 s on the camera).
+     * (c) The platform TLS stack with TLS 1.2 switched on and our own certificate validation: the fallback when
+     * BouncyCastle cannot negotiate (see SecureConnections).
      */
     void probeNative(Target t, Date now, Result r) {
         long start = Clock.ms();
@@ -150,7 +150,7 @@ public final class TlsProbe {
         }
     }
 
-    /** (b) Our bundled BouncyCastle client: the fallback when the platform cannot negotiate. */
+    /** (b) Our bundled BouncyCastle client: the main path (see SecureConnections). */
     void probeBc(Target t, Date now, Result r) {
         long start = Clock.ms();
         long[] tcp = {-1};

@@ -99,11 +99,12 @@ Consequences for us:
   So BouncyCastle with TLS 1.3 is **faster**, not slower; the ">10 s" and "428 ms" figures were wrong.
   Expired and untrusted-root certificates were rejected by both.
 
-### Decision (2026-12-04, to be revisited with the 0.0.8 numbers)
+### Decision (2026-12-04, revised with the 0.0.8 numbers)
 
-The uploader uses the platform TLS with TLS 1.2 forced on and our own validation as the main path
-(`SecureConnections`), and falls back to BouncyCastle only when the platform cannot negotiate. A rejected
-certificate never falls back. The stage 0 screen keeps all three probes ([system], [native12], [bc]).
+The uploader uses the bundled BouncyCastle client (TLS 1.3/1.2) as the main path (`SecureConnections`) and
+falls back to the platform TLS with TLS 1.2 forced on and the same validation only when BouncyCastle cannot
+negotiate. A rejected certificate never falls back. (An earlier 'native first' decision rested on the wrong,
+wall-clock timings.) The stage 0 screen keeps all three probes ([system], [native12], [bc]).
 
 Still to confirm: a probe against my Nextcloud (needs a card or a built-in URL), the DCIM path and which
 files are reachable, and whether the app can run in the background.
