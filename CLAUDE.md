@@ -65,7 +65,16 @@ We work in **stages**. Finish one stage, show me the result, and wait for my OK 
    - **Bootstrap:** the camera starts an embedded HTTP server (NanoHTTPD-style, as in PMCADemo) and shows its URL, ideally as a QR code too. I open the form on my phone (same Wi-Fi or phone hotspot) and set the Nextcloud URL, user, app password and Wi-Fi notes.
    - **Day to day:** the app reads `/CameraSync/config.json` from my Nextcloud on every launch, so I can edit the rules from the Nextcloud app on my phone. A cached copy is kept in case there's no network.
    - The bootstrap server must require a one-time PIN shown on the camera screen, because pmcaFilesystemServer's open server is an example of what *not* to do.
-6. **TLS strategy: DECIDED. Bundle a modern TLS library into the APK.** The camera's own TLS stack won't be used for Nextcloud. The app has to talk to my normal, unmodified Nextcloud over TLS 1.2+ from anywhere (home Wi-Fi or phone hotspot), with no special server-side setup.
+6. **TLS strategy — CONFIRMED by stage 0 (2026-12-04).** The camera runs Android 4.1.2 (API 16). Measured on the
+   camera with a monotonic clock (0.0.8): BouncyCastle with TLS 1.3 takes about 1–2.7 s per handshake, the platform
+   stack with TLS 1.2 forced on 3–7 s. **Main path: the bundled BouncyCastle client. Fallback: the platform
+   `SSLSocket` with TLS 1.2 forced on and our own TrustManager (same roots, validator, camera clock, hostname), only
+   when BouncyCastle cannot negotiate; a rejected certificate never falls back** (`SecureConnections`).
+   **Roots:** Mozilla's root store (curl's `cacert.pem`), loaded lazily, refreshed with `tools/update-roots.ps1`.
+   **Clock:** always `CameraClock` (Sony `TimeUtil`); the Android wall clock is wrong and jumps, so time durations
+   with `System.nanoTime()`. Other agreed changes are in `docs/requirements.md`. The original plan follows:
+
+   **Bundle a modern TLS library into the APK.** The camera's own TLS stack won't be used for Nextcloud. The app has to talk to my normal, unmodified Nextcloud over TLS 1.2+ from anywhere (home Wi-Fi or phone hotspot), with no special server-side setup.
    - **Preferred design:**
      - Use **BouncyCastle `bctls` through its low-level API** (`org.bouncycastle.tls.TlsClientProtocol` over a plain `java.net.Socket`), *not* installed as a JSSE provider. The JSSE provider route depends on `javax.net.ssl` APIs that Android 2.3 may lack.
      - On top of that, use a small hand-written HTTP/1.1 client: `PUT` (streamed with a fixed Content-Length), `MKCOL`, `PROPFIND`, `GET`, plus redirects and basic auth. We only need a few verbs.
