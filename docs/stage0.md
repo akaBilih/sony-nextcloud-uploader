@@ -80,5 +80,17 @@ Consequences for us:
   completed (SSL error)". Airplane mode + restart fixes it; since 0.0.3 the app restores the Wi-Fi state on exit.
 - **Without a memory card** the app falls back to its built-in URL list and cannot write the report or the log.
 
+- **[native12]** (0.0.4: platform `SSLSocket`, TLS 1.2 forced on, our TrustManager + `CertificateValidator`):
+  `valid-isrgrootx1` OK in **428 ms**, against over 10 s for **[bc]**.
+- My Nextcloud (`drive.monibifela.com`) was rejected by both: its chain ends at Sectigo's **USERTrust RSA
+  Certification Authority**, not Let's Encrypt. 0.0.5 bundles USERTrust RSA and ECC next to ISRG X1/X2.
+- RELOADED's "201 SSL error" came back once with airplane mode on; taking the **battery out** for 30 s fixed it.
+
+### Decision (2026-12-04)
+
+The uploader uses the platform TLS with TLS 1.2 forced on and our own validation as the main path
+(`SecureConnections`), and falls back to BouncyCastle only when the platform cannot negotiate. A rejected
+certificate never falls back. The stage 0 screen keeps all three probes ([system], [native12], [bc]).
+
 Still to confirm: a probe against my Nextcloud (needs a card or a built-in URL), the DCIM path and which
 files are reachable, and whether the app can run in the background.

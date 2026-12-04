@@ -26,5 +26,6 @@ public class CertificateValidatorTest {
     public void bundledRootsLoad() throws Exception {
         TrustStore ts = TrustStore.letsEncrypt();
         assertTrue(ts.getAnchors().size() == 2);
+        assertTrue(TrustStore.bundled().getAnchors().size() == 4);
     }
 }

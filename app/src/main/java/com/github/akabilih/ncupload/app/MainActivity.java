@@ -153,7 +153,7 @@ public class MainActivity extends Activity {
             @Override
             public void run() {
                 try {
-                    TrustStore trust = TrustStore.letsEncrypt();
+                    TrustStore trust = TrustStore.bundled();
                     TlsProbe probe = new TlsProbe(Connector.DIRECT, trust, 20000);
                     postAppend("== TLS probe (" + urls.size() + " URLs)");
                     for (String url : urls) {

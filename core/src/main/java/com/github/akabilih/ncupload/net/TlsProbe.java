@@ -82,31 +82,33 @@ public final class TlsProbe {
     }
 
     /**
-     * (c) Experiment: the platform TLS stack (native, fast) with TLS 1.2 switched on and our own
-     * certificate validation. If it works, it may replace BouncyCastle, whose handshake is slow on the camera.
+     * (c) The platform TLS stack (native, fast) with TLS 1.2 switched on and our own certificate validation.
+     * This is the main path since stage 0 (BouncyCastle handshakes take over 10 s on the camera).
      */
     void probeNative(Target t, Date now, Result r) {
         long start = System.currentTimeMillis();
-        long[] tcp = new long[1];
+        long[] tcp = {-1};
+        long hs = -1, validation = -1, req = -1;
         NativeTlsConnection conn = null;
         try {
             conn = NativeTlsConnection.open(timed(tcp), t.host, t.port, trust, now, timeoutMs);
-            long hs = System.currentTimeMillis() - start - tcp[0];
+            hs = System.currentTimeMillis() - start - tcp[0];
+            validation = conn.getValidationMs();
             r.add("  [native12] OK " + conn.getProtocolVersion() + " " + conn.getCipherSuite() + " (handshake " + hs + " ms)");
             r.add("  [native12] chain: " + describeChain(conn.getServerChain()));
-            long req = System.currentTimeMillis();
+            long q = System.currentTimeMillis();
             propfind("native12", conn, t, r);
-            r.add(times("native12", tcp[0], hs, conn.getValidationMs(), System.currentTimeMillis() - req, start));
+            req = System.currentTimeMillis() - q;
         } catch (CertificateValidationException e) {
-            r.add("  [native12] CERT REJECTED: " + e.getMessage() + " (" + (System.currentTimeMillis() - start) + " ms)");
+            r.add("  [native12] CERT REJECTED: " + e.getMessage());
         } catch (Throwable e) {
-            r.add("  [native12] FAIL " + describe(e) + " (" + (System.currentTimeMillis() - start) + " ms)");
+            r.add("  [native12] FAIL " + describe(e));
         } finally {
             if (conn != null)
                 conn.close();
+            r.add(times("native12", tcp[0], hs, validation, req, start));
         }
     }
-
     private static int propfind(String tag, HttpClient.Transport conn, Target t, Result r) throws IOException {
         Map<String, String> headers = new LinkedHashMap<String, String>();
         headers.put("Depth", "0");
@@ -148,14 +150,15 @@ public final class TlsProbe {
         }
     }
 
-    /** (b) Our own BouncyCastle client: what the uploader will really use. */
+    /** (b) Our bundled BouncyCastle client: the fallback when the platform cannot negotiate. */
     void probeBc(Target t, Date now, Result r) {
         long start = System.currentTimeMillis();
-        long[] tcp = new long[1];
+        long[] tcp = {-1};
+        long hs = -1, validation = -1, req = -1;
         BcTlsConnection conn = null;
         try {
             conn = BcTlsConnection.open(timed(tcp), t.host, t.port, trust, now, timeoutMs);
-            long hs = System.currentTimeMillis() - start - tcp[0];
+            hs = System.currentTimeMillis() - start - tcp[0];
             r.bcHandshakeOk = true;
             r.bcValidated = true;
             r.add("  [bc] OK " + conn.getProtocolVersion() + " " + conn.getCipherSuite() + " (handshake " + hs + " ms)");
@@ -168,10 +171,10 @@ public final class TlsProbe {
             } catch (CertificateValidationException e) {
                 // cannot happen: the handshake already accepted this chain
             }
-            long validation = System.currentTimeMillis() - v;
-            long req = System.currentTimeMillis();
+            validation = System.currentTimeMillis() - v;
+            long q = System.currentTimeMillis();
             r.bcHttpStatus = propfind("bc", conn, t, r);
-            r.add(times("bc", tcp[0], hs, validation, System.currentTimeMillis() - req, start));
+            req = System.currentTimeMillis() - q;
         } catch (CertificateValidationException e) {
             r.bcHandshakeOk = true;
             r.add("  [bc] CERT REJECTED: " + e.getMessage());
@@ -180,9 +183,9 @@ public final class TlsProbe {
         } finally {
             if (conn != null)
                 conn.close();
+            r.add(times("bc", tcp[0], hs, validation, req, start));
         }
     }
-
     /** Wraps the connector to measure the plain TCP connect time. */
     private Connector timed(final long[] tcpMs) {
         return new Connector() {
@@ -195,9 +198,14 @@ public final class TlsProbe {
         };
     }
 
+    /** Always printed, also after a failure; "-" marks a phase that was not reached. */
     private static String times(String tag, long tcp, long handshake, long validation, long request, long start) {
-        return "  [" + tag + "] times ms: tcp " + tcp + ", TLS handshake " + handshake + " (validation ~" + validation
-                + "), PROPFIND " + request + ", total " + (System.currentTimeMillis() - start);
+        return "  [" + tag + "] times ms: tcp " + ms(tcp) + ", TLS handshake " + ms(handshake) + " (validation ~"
+                + ms(validation) + "), PROPFIND " + ms(request) + ", total " + (System.currentTimeMillis() - start);
+    }
+
+    private static String ms(long v) {
+        return v < 0 ? "-" : String.valueOf(v);
     }
 
     static String describeChain(List<X509CertificateHolder> chain) {

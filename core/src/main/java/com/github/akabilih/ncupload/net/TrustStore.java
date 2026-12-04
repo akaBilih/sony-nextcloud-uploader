@@ -34,6 +34,18 @@ public final class TrustStore {
         return new TrustStore(list);
     }
 
+    /**
+     * What the app trusts: Let's Encrypt (ISRG X1/X2) plus Sectigo's USERTrust RSA/ECC roots, because my
+     * Nextcloud's certificate chains up to USERTrust RSA. Exported from the Windows root store; the SHA-256 in
+     * each file matches Sectigo's published fingerprint.
+     */
+    public static TrustStore bundled() throws IOException {
+        List<X509CertificateHolder> list = new ArrayList<X509CertificateHolder>(letsEncrypt().getAnchors());
+        for (String name : new String[]{"USERTrust_RSA.pem", "USERTrust_ECC.pem"})
+            list.addAll(readPem(resource(name)));
+        return new TrustStore(list);
+    }
+
     public TrustStore plus(List<X509CertificateHolder> extra) {
         List<X509CertificateHolder> list = new ArrayList<X509CertificateHolder>(anchors);
         list.addAll(extra);
