@@ -6,9 +6,6 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.Locale;
 
 /** Appends to NextcloudSync/LOG.TXT on the memory card. Never log credentials. */
 public final class Logger {
@@ -28,7 +25,7 @@ public final class Logger {
             dir().mkdirs();
             BufferedWriter w = new BufferedWriter(new FileWriter(file(), true));
             try {
-                w.append(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(new Date()))
+                w.append(CameraClock.format(CameraClock.now(), "yyyy-MM-dd HH:mm:ss"))
                         .append(" [").append(level).append("] ").append(msg);
                 w.newLine();
             } finally {

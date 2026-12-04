@@ -26,7 +26,6 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 /**
@@ -153,7 +152,7 @@ public class MainActivity extends Activity {
                     for (String url : urls) {
                         postStatus("Probing " + url);
                         try {
-                            TlsProbe.Result r = probe.probe(new TlsProbe.Target(url), new Date());
+                            TlsProbe.Result r = probe.probe(new TlsProbe.Target(url), CameraClock.now());
                             for (String l : r.lines)
                                 postAppend(l);
                         } catch (Throwable e) {

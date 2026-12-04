@@ -33,11 +33,12 @@ final class DeviceReport {
                 + ", platform " + sony("getString", "version.platform"));
 
         out.add("== Clock");
-        Date now = new Date();
+        Date now = CameraClock.now();
         SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss zzz", Locale.US);
-        out.add("Camera time: " + f.format(now) + " (zone " + TimeZone.getDefault().getID() + ")");
+        out.add("Camera time: " + CameraClock.describe());
+        out.add("Android system time: " + f.format(new Date()) + " (zone " + TimeZone.getDefault().getID() + ", not used)");
         if (now.getTime() < BuildConfig.BUILD_TIME)
-            out.add("!! Camera clock is before this app was built (" + f.format(new Date(BuildConfig.BUILD_TIME))
+            out.add("!! Camera clock is before this app was built (" + CameraClock.format(new Date(BuildConfig.BUILD_TIME), "yyyy-MM-dd HH:mm")
                     + "). Certificate checks will fail: set the camera date.");
 
         out.add("== App");
