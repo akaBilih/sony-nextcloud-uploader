@@ -160,6 +160,23 @@ public class MediaScannerTest {
         assertEquals(Integer.valueOf(1), r.skipped.get("TXT"));
     }
 
+    /**
+     * Real RX100 V files (DSC00054, RAW + JPG) kept only on the developer's PC in samples/local/, never committed.
+     * Skipped when they are not there.
+     */
+    @Test
+    public void realCameraSamplesGiveDateTimeOriginal() {
+        File dir = new File(System.getProperty("user.dir"), "../samples/local");
+        File jpg = new File(dir, "DSC00054.JPG");
+        File arw = new File(dir, "DSC00054.ARW");
+        org.junit.Assume.assumeTrue("no samples/local/DSC00054.*", jpg.isFile() && arw.isFile());
+        for (File f : new File[]{jpg, arw}) {
+            ExifDate.Result r = ExifDate.read(f);
+            assertEquals(f.getName(), "2026:12:05 15:48:42", r.value);
+            assertEquals(f.getName(), ExifDate.Source.DATETIME_ORIGINAL, r.source);
+        }
+    }
+
     @Test
     public void missingCardGivesEmptyResult() {
         MediaScanner.Result r = new MediaScanner(0).scan(new File(tmp.getRoot(), "nope"));
