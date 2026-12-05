@@ -21,5 +21,7 @@ tasks.withType(JavaCompile).configureEach {
 test {
     // The live tests need outbound HTTPS; skip them with -PofflineTests
     systemProperty 'ncupload.offline', providers.gradleProperty('offlineTests').isPresent()
+    // A card made by tools/make-test-card.ps1: ./gradlew :core:test -PtestCard=D:\\
+    systemProperty 'ncupload.testcard', providers.gradleProperty('testCard').getOrElse('')
     testLogging { events 'passed', 'failed', 'skipped'; showStandardStreams = true; exceptionFormat 'full' }
 }

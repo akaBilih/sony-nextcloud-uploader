@@ -9,8 +9,8 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * A deliberately tiny HTTP/1.1 client: one request per connection ("Connection: close"),
- * fixed Content-Length bodies streamed from an InputStream, and chunked or sized responses.
+ * A deliberately tiny HTTP/1.1 client: fixed Content-Length bodies streamed from an InputStream, chunked or sized
+ * responses, and optional keep-alive (several requests on one connection: a TLS handshake costs 1-3 s on the camera).
  * Enough for WebDAV (PUT, MKCOL, PROPFIND, GET).
  */
 public final class HttpClient {
@@ -33,13 +33,16 @@ public final class HttpClient {
         public final Map<String, String> headers;
         public final byte[] body;
         public final boolean bodyTruncated;
+        /** True if the connection can carry another request (keep-alive was asked for and the server agreed). */
+        public final boolean reusable;
 
-        Response(int status, String reason, Map<String, String> headers, byte[] body, boolean bodyTruncated) {
+        Response(int status, String reason, Map<String, String> headers, byte[] body, boolean bodyTruncated, boolean reusable) {
             this.status = status;
             this.reason = reason;
             this.headers = headers;
             this.body = body;
             this.bodyTruncated = bodyTruncated;
+            this.reusable = reusable;
         }
 
         public String bodyAsString() {
@@ -60,12 +63,18 @@ public final class HttpClient {
      */
     public static Response exchange(Transport transport, String method, String host, String path,
                                     Map<String, String> headers, InputStream body, long bodyLength, int maxBody) throws IOException {
+        return exchange(transport, method, host, path, headers, body, bodyLength, maxBody, false);
+    }
+
+    /** As above; with keepAlive the connection stays open if the server agrees (see {@link Response#reusable}). */
+    public static Response exchange(Transport transport, String method, String host, String path, Map<String, String> headers,
+                                    InputStream body, long bodyLength, int maxBody, boolean keepAlive) throws IOException {
         OutputStream out = transport.getOutputStream();
         StringBuilder head = new StringBuilder();
         head.append(method).append(' ').append(path).append(" HTTP/1.1\r\n");
         head.append("Host: ").append(host).append("\r\n");
         head.append("User-Agent: sony-nextcloud-uploader\r\n");
-        head.append("Connection: close\r\n");
+        head.append(keepAlive ? "Connection: keep-alive\r\n" : "Connection: close\r\n");
         if (headers != null)
             for (Map.Entry<String, String> h : headers.entrySet())
                 head.append(h.getKey()).append(": ").append(h.getValue()).append("\r\n");
@@ -85,10 +94,14 @@ public final class HttpClient {
             }
         }
         out.flush();
-        return readResponse(transport.getInputStream(), method, maxBody);
+        return readResponse(transport.getInputStream(), method, maxBody, keepAlive);
     }
 
     static Response readResponse(InputStream in, String method, int maxBody) throws IOException {
+        return readResponse(in, method, maxBody, false);
+    }
+
+    static Response readResponse(InputStream in, String method, int maxBody, boolean keepAlive) throws IOException {
         String statusLine;
         int status;
         Map<String, String> headers;
@@ -104,6 +117,9 @@ public final class HttpClient {
         } while (status >= 100 && status < 200);
         String reason = statusLine.split(" ", 3).length > 2 ? statusLine.split(" ", 3)[2] : "";
 
+        String connHeader = headers.get("connection");
+        boolean reusable = keepAlive && statusLine.startsWith("HTTP/1.1")
+                && (connHeader == null || !connHeader.toLowerCase(Locale.US).contains("close"));
         Sink sink = new Sink(maxBody);
         boolean noBody = method.equals("HEAD") || status == 204 || status == 304;
         if (!noBody) {
@@ -126,10 +142,11 @@ public final class HttpClient {
             } else if (cl != null) {
                 copy(in, sink, Long.parseLong(cl.trim()));
             } else {
-                copy(in, sink, -1);
+                copy(in, sink, -1); // the body ends when the server closes: cannot reuse
+                reusable = false;
             }
         }
-        return new Response(status, reason, headers, sink.buf.toByteArray(), sink.truncated);
+        return new Response(status, reason, headers, sink.buf.toByteArray(), sink.truncated, reusable);
     }
 
     private static Map<String, String> readHeaders(InputStream in) throws IOException {

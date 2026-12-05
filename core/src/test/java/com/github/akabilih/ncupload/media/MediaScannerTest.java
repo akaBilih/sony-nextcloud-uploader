@@ -134,6 +134,32 @@ public class MediaScannerTest {
         assertTrue(days.get(2), days.get(2).startsWith("2026-12-04: 0 JPG, 0 ARW, 1 video"));
     }
 
+    /** Checks a card made by tools/make-test-card.ps1 against its EXPECTED.txt (only with -PtestCard=...). */
+    @Test
+    public void generatedTestCardMatchesExpected() throws IOException {
+        String dir = System.getProperty("ncupload.testcard", "");
+        org.junit.Assume.assumeTrue("no -PtestCard given", dir.length() > 0);
+        File card = new File(dir);
+        java.util.List<String> expected = java.nio.file.Files.readAllLines(new File(card, "EXPECTED.txt").toPath(),
+                java.nio.charset.StandardCharsets.UTF_8);
+        int offsetMinutes = 60;
+        MediaScanner.Result r = new MediaScanner(offsetMinutes).scan(card);
+        List<String> days = MediaScanner.summaryByDay(r.items);
+        int checked = 0;
+        for (String line : expected) {
+            if (line.matches("  \\d{4}-\\d{2}-\\d{2}: .*")) {
+                assertTrue("missing day line '" + line.trim() + "' in " + days, days.contains(line.trim()));
+                checked++;
+            }
+            if (line.startsWith("Ignored:")) {
+                String total = line.replaceAll(".*Total media files: (\\d+)\\..*", "$1");
+                assertEquals(Integer.parseInt(total), r.items.size());
+            }
+        }
+        assertTrue(checked > 0);
+        assertEquals(Integer.valueOf(1), r.skipped.get("TXT"));
+    }
+
     @Test
     public void missingCardGivesEmptyResult() {
         MediaScanner.Result r = new MediaScanner(0).scan(new File(tmp.getRoot(), "nope"));
