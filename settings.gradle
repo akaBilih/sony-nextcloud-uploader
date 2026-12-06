@@ -1,0 +1,23 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = 'sony-nextcloud-uploader'
+
+// bc   : BouncyCastle (TLS + PKIX) relocated into our own package, see bc/build.gradle
+// core : plain-Java networking code (TLS client, certificate checks, tiny HTTP), testable on a desktop JVM
+// app  : the Android app that runs on the camera
+include ':bc', ':core'
+// The Android module needs the Android SDK. Skip it with -PnoAndroid (e.g. on machines without the SDK).
+if (!providers.gradleProperty('noAndroid').isPresent()) {
+    include ':app'
+}

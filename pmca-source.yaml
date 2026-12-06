@@ -1,0 +1,11 @@
+# PMCA-RE RELOADED app source (format: masterflai/pmca-re-reloaded docs/app-sources.md).
+# Must sit at the root of the default branch of a PUBLIC GitHub repository with the topic "pmca-source".
+package: com.github.akabilih.ncupload
+name: Nextcloud Sync
+author: akaBilih
+desc: Uploads photos to Nextcloud by date-range rules (RX100 V and other PMCA cameras)
+homepage: https://github.com/akaBilih/sony-nextcloud-uploader
+cert_sha256: baaf9f3f03319365f0e86e9bd3aabcf43e3d826e2c046f816da61706dccb8bcd
+release:
+  type: yaml
+  url: https://raw.githubusercontent.com/akaBilih/sony-nextcloud-uploader/main/releases/releases.yaml

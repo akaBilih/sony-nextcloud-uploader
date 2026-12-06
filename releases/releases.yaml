@@ -1,0 +1,19 @@
+# Release feed for pmca-source.yaml (type: yaml). One document per published version, separated by "---",
+# NEWEST FIRST. Every url must be https. The APKs live next to this file (releases/), because the GitHub mirror
+# copies the repository but not GitHub releases.
+#
+# Only published versions go here (each APK adds ~0.5 MB to the repository forever), never test builds.
+# Every APK must be the v1-signed release build (certificate SHA-256 baaf9f3f...8bcd).
+#
+# Template (copy above any existing entries, then uncomment):
+#
+# version: 0.1.0
+# url: https://raw.githubusercontent.com/akaBilih/sony-nextcloud-uploader/main/releases/nextcloud-sync-0.1.0.apk
+# date: 2026-12-31
+# desc: First public version
+# ---
+
+version: 1.0.0
+url: https://raw.githubusercontent.com/akaBilih/sony-nextcloud-uploader/main/releases/nextcloud-sync-1.0.0.apk
+date: 2026-12-06
+desc: First public version: date-range rules per account, setup from the phone, two uploads at a time, immediate Stop

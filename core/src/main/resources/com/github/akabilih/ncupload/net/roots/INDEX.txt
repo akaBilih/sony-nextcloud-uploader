@@ -1,0 +1,115 @@
+# Mozilla root store via curl's cacert.pem, data as of: Thu Dec  3 04:12:02 2026 GMT
+# <sha256(subject)>  <notAfter>  <subject>
+1acbd59614611d5c78109b2fd5221f3c9346956208f83220230602b61004da36  2038-01-19  CN=COMODO ECC Certification Authority, O=COMODO CA Limited, L=Salford, S=Greater Manchester, C=GB
+4ffb4aa48f6d8c1ab6f7dab8ad76234877c3bac614bb78543cd1f9ca81876aab  2028-12-06  CN=NetLock Arany (Class Gold) Főtanúsítvány, OU=Tanúsítványkiadók (Certification Services), O=NetLock Kft., L=Budapest, C=HU
+0a958c56db1e6430d56f6c44d1a1c92673ceaee2bf7218186888e3307e0de924  2029-12-30  E=info@e-szigno.hu, CN=Microsec e-Szigno Root CA 2009, O=Microsec Ltd., L=Budapest, C=HU
+6e1bb15c53cb26327033e0d7c8d4f0213a9f5f95ce5205621d3a00e936e9fcfa  2029-03-18  CN=GlobalSign, O=GlobalSign, OU=GlobalSign Root CA - R3
+91c9e05a44b848c69e1cb783d869b2f399de43e442b62f38e11922c4524bd9e7  2037-12-13  CN=Izenpe.com, O=IZENPE S.A., C=ES
+1a40353973a402453a447a9d0cfd07a4b8a8949bed3ebe909f8fa482ead6245b  2038-01-01  CN=Go Daddy Root Certificate Authority - G2, O="GoDaddy.com, Inc.", L=Scottsdale, S=Arizona, C=US
+428f14a76961b8c630cf6ab8589b0691a521b673a046391dd83b6e4f8ac3b9aa  2038-01-01  CN=Starfield Root Certificate Authority - G2, O="Starfield Technologies, Inc.", L=Scottsdale, S=Arizona, C=US
+e0e7c9561648177ca24e293b864c9112c2114fa0d3882538dbab06da8836d229  2038-01-01  CN=Starfield Services Root Certificate Authority - G2, O="Starfield Technologies, Inc.", L=Scottsdale, S=Arizona, C=US
+f68b480e36604405dafa39e72c26039861a0beb22689ab6e9d194c90062565d0  2029-12-31  CN=Certum Trusted Network CA, OU=Certum Certification Authority, O=Unizeto Technologies S.A., C=PL
+ffc9a3394968872df0402ea8177ec4709d543b28b15b16283293a0bc98718f38  2030-12-31  CN=TWCA Root Certification Authority, OU=Root CA, O=TAIWAN-CA, C=TW
+b46c4c6a33058db6efd50ce4ad4d405d8bfb10c41b93de7dd11ec105ab50e0ff  2029-05-29  OU=Security Communication RootCA2, O="SECOM Trust Systems CO.,LTD.", C=JP
+3ca568793cb9b2c5056c1d20f7a944e8b12878b809691f2bdd0ceb08fca7ff1a  2030-09-22  CN=Actalis Authentication Root CA, O=Actalis S.p.A./03358520967, L=Milan, C=IT
+2005ea7978533561e9b88372d77b93dd115158e5c61b1610724069652db809da  2033-10-02  CN=T-TeleSec GlobalRoot Class 3, OU=T-Systems Trust Center, O=T-Systems Enterprise Services GmbH, C=DE
+e3e2caec65aa560c23d276e081c9f7f76f92431b5780364cb30bdb4bedc6fc70  2029-11-05  CN=D-TRUST Root Class 3 CA 2 2009, O=D-Trust GmbH, C=DE
+c901075949ebc3fe556d0b8424578ff8292bfa9fd66213c0e2af860f83ccae71  2029-11-05  CN=D-TRUST Root Class 3 CA 2 EV 2009, O=D-Trust GmbH, C=DE
+509e503ebc5d284aaa41f4a56804c92d81915506bb9c023afeb058df2aa55277  2042-07-19  CN=CA Disig Root R2, O=Disig a.s., L=Bratislava, C=SK
+3ed7cda30a8fd9efdb0d7d4b87d7e6ba426a31a072ae6a39889779bcdf78e3af  2030-12-31  C=ES, O=ACCV, OU=PKIACCV, CN=ACCVRAIZ1
+09ef22902622d9f6db755e8aa985e373b2e08efbc06b2c5045373b4be51c9107  2030-12-31  CN=TWCA Global Root CA, OU=Root CA, O=TAIWAN-CA, C=TW
+2cb33e9fb6e14249d4a589b9b61ee02a3808bce94a0d1ab91813b7c430e3bcf8  2033-10-02  CN=T-TeleSec GlobalRoot Class 2, OU=T-Systems Trust Center, O=T-Systems Enterprise Services GmbH, C=DE
+db7af96bfe1204676fe2949971ce71c80e17d33e118087411fad84faa7faa76c  2042-01-12  CN=QuoVadis Root CA 2 G3, O=QuoVadis Limited, C=BM
+dd8eb0f47656c6faff21b7cfff2ad98da43fdb386456355ebb27b602be85bfc1  2038-01-15  CN=DigiCert Assured ID Root G2, OU=www.digicert.com, O=DigiCert Inc, C=US
+a6d14b8dbd31b4d6edfca3e5379dd8a3e3a7cc213133687693fee1f2552c3643  2038-01-15  CN=DigiCert Assured ID Root G3, OU=www.digicert.com, O=DigiCert Inc, C=US
+ce6a172b6d7dfe6d530d6ea7cc603e42f89e836bed6f19e70f12854a4e5c2db1  2038-01-15  CN=DigiCert Global Root G2, OU=www.digicert.com, O=DigiCert Inc, C=US
+54431f479fe2a4e5636a92acdbe1e7f60028ac4a1a2244ed31bd17c494b6ee3c  2038-01-15  CN=DigiCert Global Root G3, OU=www.digicert.com, O=DigiCert Inc, C=US
+88a9c037ef37d041b8e82ecfdef270b51c412937a7e05cb9e15a4fef53d5d297  2038-01-15  CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US
+7d5ee0367555e5cd6d6647dfde1d417642114bdf67090c762a3543a4aed76a42  2038-01-19  CN=COMODO RSA Certification Authority, O=COMODO CA Limited, L=Salford, S=Greater Manchester, C=GB
+e65901f5fcfc65adf59eebbee3d8f702a5f4fb944f2c5802166bc8bc74c87855  2038-01-19  CN=USERTrust RSA Certification Authority, O=The USERTRUST Network, L=Jersey City, S=New Jersey, C=US
+56bdb66f422bf34749590f21f227de10933315224b7b3d8f77bf8b4182146faf  2038-01-19  CN=USERTrust ECC Certification Authority, O=The USERTRUST Network, L=Jersey City, S=New Jersey, C=US
+0bb1585315ca1b46cce73813fe0de4da0619ca2dff4906faa145f935b7316eba  2038-01-19  CN=GlobalSign, O=GlobalSign, OU=GlobalSign ECC Root CA - R5
+ddfcffd39ac00536d517d68fb7bc8550a5512a0ae491a3ecb814c91876a4d986  2034-01-16  CN=IdenTrust Commercial Root CA 1, O=IdenTrust, C=US
+66c45d9bf088aedc00676ac7006007e172b9d65135fb46dcbaf1116ca951b171  2034-01-16  CN=IdenTrust Public Sector Root CA 1, O=IdenTrust, C=US
+b2c56b255eb9b79d5f3523357f01a01f6ff50b8a7d0f151c08a8fd03501cf81b  2029-12-31  CN=CFCA EV ROOT, O=China Financial Certification Authority, C=CN
+1f1112494a2747944558e6d5c3f2567587dc917d9c022412050637989360d281  2039-12-01  CN=OISTE WISeKey Global Root GB CA, OU=OISTE Foundation Endorsed, O=WISeKey, C=CH
+8627dbe3aa036168cfaef4d7f8ebf1e3e26c54e7a1dab18f0eec3e330eff2de9  2035-10-19  CN=SZAFIR ROOT CA2, O=Krajowa Izba Rozliczeniowa S.A., C=PL
+c8f52e90608a9b6669f44d5bf06b2ced8989c91782db89e8ac856f6e231c0210  2046-10-06  CN=Certum Trusted Network CA 2, OU=Certum Certification Authority, O=Unizeto Technologies S.A., C=PL
+4c3a28919da96f5b22f894e9af957556742ea55b3502afc4d1ea805df2d48bd4  2040-06-30  CN=Hellenic Academic and Research Institutions RootCA 2015, O=Hellenic Academic and Research Institutions Cert. Authority, L=Athens, C=GR
+a8b2b5fd08100c107e2d27c7c176fce93d81c75308e1d575585c31e54e34ce50  2040-06-30  CN=Hellenic Academic and Research Institutions ECC RootCA 2015, O=Hellenic Academic and Research Institutions Cert. Authority, L=Athens, C=GR
+f6db2fbd9dd85d9259ddb3c6de7d7b2fec3f3e0cef1761bcbf3320571e2d30f8  2035-06-04  CN=ISRG Root X1, O=Internet Security Research Group, C=US
+7a5aac0a4318822b73572d8877dc076d616ae3ca5fba32106f44ef9fcf86f75a  2030-01-01  OU=AC RAIZ FNMT-RCM, O=FNMT-RCM, C=ES
+7afc265b7b428e05c95b83d1619ca61c6ef8dbacbf8f0c229ff773b18bca4cff  2038-01-17  CN=Amazon Root CA 1, O=Amazon, C=US
+dd7802a00e09ce4d829de30f046d1ed60cacb836e405d6d5f6b83132043f214d  2040-05-26  CN=Amazon Root CA 2, O=Amazon, C=US
+e244a8ce86d7c8a535d06b19db7a828dad5388cec7c5dd4a79f1d2dfafccd85d  2040-05-26  CN=Amazon Root CA 3, O=Amazon, C=US
+ed63c1cdb7f3b9c50754f01c09b14a97d4980f76aaa98ddf160cc25763534ae0  2040-05-26  CN=Amazon Root CA 4, O=Amazon, C=US
+372374ab7a7ed1c6d2237335e9bc254cfa01f01078ccc46f5b480d9241e19962  2043-10-25  CN=TUBITAK Kamu SM SSL Kok Sertifikasi - Surum 1, OU=Kamu Sertifikasyon Merkezi - Kamu SM, O=Turkiye Bilimsel ve Teknolojik Arastirma Kurumu - TUBITAK, L=Gebze - Kocaeli, C=TR
+2c32f117e71179643120942a89ca1dac2ee4ed9cc89b533c13620af9b45eacd0  2040-12-31  CN=GDCA TrustAUTH R5 ROOT, O="GUANG DONG CERTIFICATE AUTHORITY CO.,LTD.", C=CN
+fe10d740f2f93bb48fedcd0edcf59d66f4b7832f259e7dee77b34731c4a0efed  2041-02-12  CN=SSL.com Root Certification Authority RSA, O=SSL Corporation, L=Houston, S=Texas, C=US
+10f240f1e34e47ffbc04158b55c7030027e8967545e5d73b8895d16f1155d524  2041-02-12  CN=SSL.com Root Certification Authority ECC, O=SSL Corporation, L=Houston, S=Texas, C=US
+1bdc4679854362ad13ca258a2f2b59b31502dc102fb4e0570f3a5d7a69e54a7b  2042-05-30  CN=SSL.com EV Root Certification Authority RSA R2, O=SSL Corporation, L=Houston, S=Texas, C=US
+881d6962ec6c6adb3df44a4d0a1e6b1bde83678ec87445da5b7c47c70fd3e371  2041-02-12  CN=SSL.com EV Root Certification Authority ECC, O=SSL Corporation, L=Houston, S=Texas, C=US
+21836f12ce7969ffec2dd17c6f1d6d09e7a95cf251f2c71b47808066363c970b  2034-12-10  CN=GlobalSign, O=GlobalSign, OU=GlobalSign Root CA - R6
+4f02f6a2a7846ce97faa8fdf346c3855e20ba58749d9fba8de968df24db0a59f  2042-05-09  CN=OISTE WISeKey Global Root GC CA, OU=OISTE Foundation Endorsed, O=WISeKey, C=CH
+47d291c6f39ac2a34caa4cc6e45005efb3790feaeba1b7f505f1c4130535bae8  2040-12-31  CN=UCA Global G2 Root, O=UniTrust, C=CN
+9d7363a41c7f6d2c1f74f08fdf2b24930d3e1a5a7e5fa6dae6f9bb00c586bf6d  2038-12-31  CN=UCA Extended Validation Root, O=UniTrust, C=CN
+8283f3a4c07c2b55b07e66485757541804bd5276acf8c1f49aa8f44bb5115424  2043-02-18  CN=emSign Root CA - G1, O=eMudhra Technologies Limited, OU=emSign PKI, C=IN
+eb91244c664288c64c64f0d9d5d22430b7e2a592cf88bfee82c6827d1523092f  2042-06-03  CN=Hongkong Post Root CA 3, O=Hongkong Post, L=Hong Kong, S=Hong Kong, C=HK
+2fbd83fe1738277a97fe7a51d3fb707993faa446dadc52fdf78cbffb4e652f99  2042-07-19  CN=Microsoft ECC Root Certificate Authority 2017, O=Microsoft Corporation, C=US
+dc537d80c2f1db578cf69edb0966634cb0729d3c3c90ce6a5fee5c72be048b71  2042-07-19  CN=Microsoft RSA Root Certificate Authority 2017, O=Microsoft Corporation, C=US
+53c16b020f9da0bf3dec768c11bfcd240139913b5ee5acc744091e199e6daa0b  2042-08-22  CN=e-Szigno Root CA 2017, OID.2.5.4.97=VATHU-23584497, O=Microsec Ltd., L=Budapest, C=HU
+801b0fe2f540f259b6f2dee1db37f75cb1ca2b10578fefdfc50beb0dd1928c6a  2042-02-06  OU=certSIGN ROOT CA G2, O=CERTSIGN SA, C=RO
+9544baa1dc711170701e5358139719b1561d78014ebde07a3a93184f359925c6  2037-08-19  CN=NAVER Global Root Certification Authority, O=NAVER BUSINESS PLATFORM Corp., C=KR
+d575c00550d93a3c63b2522ddd28f6d038e50285dff5a55730c781de37424a15  2043-12-20  CN=AC RAIZ FNMT-RCM SERVIDORES SEGUROS, OID.2.5.4.97=VATES-Q2826004J, OU=Ceres, O=FNMT-RCM, C=ES
+5eb519fdc42b79dfa31ea4b4d2d2cdb8be74fd36435615295c561666eada8564  2046-03-20  CN=GlobalSign Root R46, O=GlobalSign nv-sa, C=BE
+d31764d55bcd0ebddb1c10e694ef60f8e3b6eefe5184e013b40b8345f56a6757  2046-03-20  CN=GlobalSign Root E46, O=GlobalSign nv-sa, C=BE
+78c7c30a81e8966e01e33c6ba8dff25568ade82cb9dc47fbeccea0c4dcefe844  2039-08-30  CN=ANF Secure Server Root CA, OU=ANF CA Raiz, O=ANF Autoridad de Certificacion, C=ES, SERIALNUMBER=G63287510
+8846c8134334dbd72bd9bac04469145840b17e5609c4b3b3540704a3f815dbe8  2043-03-26  CN=Certum EC-384 CA, OU=Certum Certification Authority, O=Asseco Data Systems S.A., C=PL
+06d99e226e1ff7dc94d5f426373cad161587848395f6ebbb3baec353be2d9ed5  2043-03-16  CN=Certum Trusted Root CA, OU=Certum Certification Authority, O=Asseco Data Systems S.A., C=PL
+6b2dd81dc3f955b3167df425ad3b3f7f371fe24c066a4e7e84d943956231958f  2044-04-26  CN=TunTrust Root CA, O=Agence Nationale de Certification Electronique, C=TN
+396cc5a1c5ad9adbbc735994ac4b91ad44f53bf019af5dedbdcf9c6b065f1359  2045-02-13  CN=HARICA TLS RSA Root CA 2021, O=Hellenic Academic and Research Institutions CA, C=GR
+e5b4891bcbe264f03ae101b71b7b042dbeea3ff67127b4788417983061ccb6f8  2045-02-13  CN=HARICA TLS ECC Root CA 2021, O=Hellenic Academic and Research Institutions CA, C=GR
+e5b3f8018024641e6cd416e417fa8340050d5a0e3be3f18f8edc7961500dc057  2036-05-05  CN=Autoridad de Certificacion Firmaprofesional CIF A62634068, C=ES
+12617e97a74d0cd404f36e9cbd3256a927840c3c7823ad3370964f0b223750cc  2043-07-31  CN=vTrus ECC Root CA, O="iTrusChina Co.,Ltd.", C=CN
+bd8ea54de3ec9ebeccfbda439a2585f28284485884524ba269d39b00a3c5b008  2043-07-31  CN=vTrus Root CA, O="iTrusChina Co.,Ltd.", C=CN
+74d0322c9c0b177966cfa1bf6ca9a42caf69170366bee3198653dd7972c484ab  2040-09-17  CN=ISRG Root X2, O=Internet Security Research Group, C=US
+1278c47a15ccadf0a148a006b0e9b5eb4bc91a18364e4c0e7a241360d26c81b1  2037-12-31  CN=HiPKI Root CA - G1, O="Chunghwa Telecom Co., Ltd.", C=TW
+ab2ab798a87d535923cf17306775dd7f5dd384d3d76d2b17922971b353404893  2038-01-19  CN=GlobalSign, O=GlobalSign, OU=GlobalSign ECC Root CA - R4
+b4229779897b2bc6e37a5f67b61dbf32c537845a621b9af7b61fdf89ca39d3f6  2036-06-22  CN=GTS Root R1, O=Google Trust Services LLC, C=US
+87b9c7236fc72fa71de5d10250f298ef1c94d84efc80b9cf8dadde5d24920c65  2036-06-22  CN=GTS Root R3, O=Google Trust Services LLC, C=US
+4082814c38a68e0acd41f40453908715a2d400095a8046e92e5fd7923fedc5fd  2036-06-22  CN=GTS Root R4, O=Google Trust Services LLC, C=US
+366aa83b132571cff233337a91219b79b8c52352fb904cd54b13192aa6e251c2  2043-11-29  CN=Telia Root CA v2, O=Telia Finland Oyj, C=FI
+4395a1e9af93459285ede01e2a5b59b620e4361aa288e36213670daeabb96b34  2035-02-11  CN=D-TRUST BR Root CA 1 2020, O=D-Trust GmbH, C=DE
+8a9d375d772f171819559eef1778e35de6c5bd0e8ba83299f077f6ae2f6eecf3  2035-02-11  CN=D-TRUST EV Root CA 1 2020, O=D-Trust GmbH, C=DE
+ae6377bcdaf87fe1a4f9adb16543ba10346a21de49cc572595eaf47a6bbd61c4  2046-01-15  CN=DigiCert TLS ECC P384 Root G5, O="DigiCert, Inc.", C=US
+a630cfc3a7be67d27773b6261c8c92a0fd242eda2f8e3a18622172cf9df25c90  2046-01-15  CN=DigiCert TLS RSA4096 Root G5, O="DigiCert, Inc.", C=US
+de5e4f274f777662a046ccdde662b7dcf12adf1acf2763ec801712dd9abd4b4f  2046-04-01  CN=Certainly Root R1, O=Certainly, C=US
+25d56a2050f60d8a1de564448817805a8130145dcfb0151368a462dd7bf8f261  2046-04-01  CN=Certainly Root E1, O=Certainly, C=US
+3f769fe0d0db91ee78bc35fe4b93d14bfbf1ce61ed5f4744e1ce41ca17cb64dd  2038-01-18  CN=Security Communication ECC RootCA1, O="SECOM Trust Systems CO.,LTD.", C=JP
+f5d314602bda6a661986516f3a10fb7e8fd3379a7840169fc5bae2f849449a05  2044-12-12  CN=BJCA Global Root CA1, O=BEIJING CERTIFICATE AUTHORITY, C=CN
+d2a9af31ab91ef7f8de0ae97fd9d5ab005f07b3251880b5e79460d6ba4426344  2044-12-12  CN=BJCA Global Root CA2, O=BEIJING CERTIFICATE AUTHORITY, C=CN
+bfa8d36391568aa36d54e6e896da3bbc1fe7a9742ede3a123efb00c74100687f  2046-03-22  CN=Sectigo Public Server Authentication Root E46, O=Sectigo Limited, C=GB
+d7c14e9b9fc7c997fa64915da80932586c2ab4920a96246ac2791103030d0b54  2046-03-22  CN=Sectigo Public Server Authentication Root R46, O=Sectigo Limited, C=GB
+8ac831b8ced6d87259d3c1ad17a4e6f66fe7804090dbd9c1a582cdb3f0efe375  2046-08-19  CN=SSL.com TLS RSA Root CA 2022, O=SSL Corporation, C=US
+dfeb549aa29240c9b6f240146c01a22d8c16ba3cd2a578ab6e21307c3cac6dd9  2046-08-19  CN=SSL.com TLS ECC Root CA 2022, O=SSL Corporation, C=US
+561cbecede829ca0115c7f534c69dd5b48f58788824be390304641356f5fcc27  2041-04-17  C=DE, O=Atos, CN=Atos TrustedRoot Root CA ECC TLS 2021
+76cfb14372e64f28285712f34902cd13db484ab4e323ed4dea684ccdf5aa2f88  2041-04-17  C=DE, O=Atos, CN=Atos TrustedRoot Root CA RSA TLS 2021
+3aaeab24e58048fb39a32212859173f261f4ae3911ebce3a0f8521645fb872ed  2046-05-19  CN=TrustAsia Global Root CA G3, O="TrustAsia Technologies, Inc.", C=CN
+1a969bc648e6f1140e45296e1ee1ad742ffe21d5f63e98bb14fffb653a1dd394  2046-05-19  CN=TrustAsia Global Root CA G4, O="TrustAsia Technologies, Inc.", C=CN
+0a033f1d8955499185ef9ad66deff9a03691129d53cb692e417fa12f01dcae40  2045-08-26  CN=Telekom Security TLS ECC Root 2020, O=Deutsche Telekom Security GmbH, C=DE
+e87d86bd7fef7609760011e217ec86336a9efbd400c2ede15f47323c28e3cd62  2048-03-28  CN=Telekom Security TLS RSA Root 2023, O=Deutsche Telekom Security GmbH, C=DE
+7a87d65038d9c5c3a6dea862180da1ffa8e9920325e2672b39d47ed81af6b0d3  2047-11-22  CN=TWCA CYBER Root CA, OU=Root CA, O=TAIWAN-CA, C=TW
+bf84f85f494a13cee1f87e1819ea4cbaabc403a949c1f26a1201c91d5b8f5bf3  2045-04-08  CN=SecureSign Root CA14, O="Cybertrust Japan Co., Ltd.", C=JP
+3ec3b0beabb98cc6d79146ceecf1f98fd47564d9a5efbb0939455996a0c19ef7  2045-04-08  CN=SecureSign Root CA15, O="Cybertrust Japan Co., Ltd.", C=JP
+8b627708669bc889679e1faf1d64c0c31f5d2bc6ad34f7974daa46ac559ff583  2038-05-09  CN=D-TRUST BR Root CA 2 2023, O=D-Trust GmbH, C=DE
+13866160ce9d20334ebfe53c7e52eda4fc11d285662f8f4e38d3acc7d089fd29  2044-05-15  CN=TrustAsia TLS ECC Root CA, O="TrustAsia Technologies, Inc.", C=CN
+aa732757c450829aed8e247c14d9882721c264796f3c8ce1c68783e1429fbbb6  2044-05-15  CN=TrustAsia TLS RSA Root CA, O="TrustAsia Technologies, Inc.", C=CN
+872845d0e0c045bb2f844e4d360a35dd23172a450bbaf5d4e6c383de28b19323  2038-05-09  CN=D-TRUST EV Root CA 2 2023, O=D-Trust GmbH, C=DE
+5365e7b742f50fc29f2f2f07c0d54b55c7cc96152dbf49070111a992200196e6  2047-06-08  CN=SwissSign RSA TLS Root CA 2022 - 1, O=SwissSign AG, C=CH
+03e7f8944773e7ff16c5205d3b27a1f020d0e2f2e8afe70067720f39a60ebbf6  2048-05-24  CN=OISTE Server Root ECC G1, O=OISTE Foundation, C=CH
+c97a9c61ec4d8e8890a20ecc291d2e2742d760b2041ac524f579d2726d1b8972  2048-05-24  CN=OISTE Server Root RSA G1, O=OISTE Foundation, C=CH
+9bfc9f382003533531019fde3c8694b7c38cf1d7bdaeecebddbfc40b5b60d034  2038-07-17  CN=e-Szigno TLS Root CA 2023, OID.2.5.4.97=VATHU-23584497, O=Microsec Ltd., L=Budapest, C=HU
+673208c977d37cdb935965a972c7396b0074c747eaf4f29f59a185583398022e  2049-01-14  CN=SECOM TLS RSA Root CA 2024, O="SECOM Trust Systems Co., Ltd.", C=JP
+5760f32087e78c189fd084cb7a1f08b616988db5c12dc55ad7baa61ad0843ef7  2049-01-14  CN=SECOM TLS ECC Root CA 2024, O="SECOM Trust Systems Co., Ltd.", C=JP
+6d0e94f9f1d571991bb38542adfe35cb0f91578e3494b270eae081f666df1372  2048-05-23  CN=Telia EC TLS Root CA v3, O=Telia Company AB, C=SE
+b1fc5fa14a7f984b41a682c4db5119f9afb79db72897dbcaa5e7141452b2f5b9  2048-05-23  CN=Telia RSA TLS Root CA v3, O=Telia Company AB, C=SE

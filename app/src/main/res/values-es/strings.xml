@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nextcloud Sync</string>
+
+    <string name="wifi_on">Wi-Fi</string>
+    <string name="wifi_off">Sin Wi-Fi</string>
+    <string name="battery_pct">%d %%</string>
+
+    <string name="key_enter">ENTER</string>
+    <string name="key_menu">MENU</string>
+    <string name="act_upload">Subir</string>
+    <string name="act_options">Opciones</string>
+    <string name="act_phone">Móvil</string>
+    <string name="act_exit">Salir</string>
+    <string name="act_pause">Pausar</string>
+    <string name="act_resume">Reanudar</string>
+    <string name="act_list">Ver lista</string>
+    <string name="act_stop_exit">Parar</string>
+    <string name="up_stopped_summary">Parado: %1$d subidas, %2$d pendientes</string>
+    <string name="act_done">Hecho</string>
+    <string name="act_new_pin">Nuevo PIN</string>
+    <string name="act_close_wifi">Cerrar y apagar Wi-Fi</string>
+    <string name="act_choose">Elegir</string>
+    <string name="act_back">Volver</string>
+    <string name="act_yes">Sí, subir</string>
+    <string name="act_no">No</string>
+    <string name="act_rescan">Releer tarjeta</string>
+
+    <string name="home_ready">LISTO PARA SUBIR</string>
+    <string name="home_nothing">TODO SUBIDO</string>
+    <string name="home_reading">LEYENDO LA TARJETA</string>
+    <string name="home_setup">FALTA CONFIGURAR</string>
+    <string name="home_error">PARADA POR UN ERROR</string>
+    <string name="home_done">ÚLTIMA SUBIDA</string>
+    <string name="home_wait_wifi">ENCENDIENDO EL WI-FI</string>
+    <string name="home_none">Nada pendiente</string>
+    <string name="home_nothing_vetoed">NADA PENDIENTE</string>
+    <string name="home_eta">Tiempo estimado: unos %s</string>
+    <string name="home_setup_hint">Pulsa ▶ para configurarlo desde el móvil</string>
+    <string name="home_by_rule">PENDIENTE POR REGLA</string>
+    <string name="home_no_rules">Aún no hay reglas: créalas desde el móvil (▶)</string>
+    <string name="home_skipped">Sin regla que las cubra: %d</string>
+    <string name="rule_open">abierta</string>
+    <string name="rule_any">cualquier fecha</string>
+    <string name="rule_off">(desactivada)</string>
+    <string name="battery_warn">Batería al %d %%: cárgala pronto</string>
+
+    <string name="up_of_mb">%1$s de %2$s · %3$d %%</string>
+    <string name="up_speed">%s/s</string>
+    <string name="up_signal">Wi-Fi %1$s %2$d dBm · %3$d Mbps</string>
+    <string name="up_signal_weak">Señal débil: acerca la cámara al router</string>
+    <string name="up_left">Quedan unos %s</string>
+    <string name="up_connecting">Conectando…</string>
+    <string name="up_waiting_wifi">Esperando al Wi-Fi…</string>
+    <string name="up_pausing">Pausando al acabar esta foto…</string>
+    <string name="up_paused">En pausa</string>
+    <string name="up_dest">→ %1$s · cuenta %2$s</string>
+    <string name="up_file_sizes">%1$s / %2$s</string>
+    <string name="tile_uploaded">Subidas</string>
+    <string name="tile_pending">Pendientes</string>
+    <string name="tile_already">Ya estaban</string>
+    <string name="tile_failed">Fallos</string>
+    <string name="up_done">Terminado</string>
+    <string name="up_stopped">Parado</string>
+    <string name="up_error">Parado por un error</string>
+    <string name="up_recent">Última actividad</string>
+
+    <string name="ph_step1">1 · ABRE EN EL MÓVIL</string>
+    <string name="ph_step2">2 · ESCRIBE EL PIN</string>
+    <string name="ph_note">El móvil debe estar en la misma red Wi-Fi. El PIN cambia cada vez.</string>
+    <string name="ph_connected_none">○ Ningún móvil conectado</string>
+    <string name="ph_connecting">Conectando al Wi-Fi…</string>
+    <string name="ph_no_wifi">Sin Wi-Fi. MENU: ajustes Wi-Fi de la cámara</string>
+    <string name="internal_low">Memoria interna de la cámara casi llena (%d KB libres): puede que no se guarden los ajustes</string>
+    <string name="ph_closed_idle">Página del móvil cerrada tras 2 minutos sin uso</string>
+
+    <string name="opt_title">Opciones</string>
+    <string name="opt_size">Tamaño de pantalla:  ◀ %d %% ▶</string>
+    <string name="opt_panel">Apagar pantalla al subir:  ◀ %s ▶</string>
+    <string name="opt_parallel">Subidas en paralelo:  ◀ %d ▶</string>
+    <string name="opt_plugged">Enchufada (sin ahorro de batería):  ◀ %s ▶</string>
+    <string name="up_also">+ %1$s %2$d %%</string>
+    <string name="opt_order">Orden de subida:  ◀ %s ▶</string>
+    <string name="order_date">Por fecha</string>
+    <string name="order_jpg_first">JPG primero, luego RAW</string>
+    <string name="up_stopping">Parando…</string>
+    <string name="opt_tls">Cifrado de subida:  ◀ %s ▶</string>
+    <string name="tls_auto">Automático (rápido con respaldo)</string>
+    <string name="tls_native">Rápido (de la cámara)</string>
+    <string name="tls_bc">Compatible (BouncyCastle)</string>
+    <string name="yes">Sí</string>
+    <string name="no">No</string>
+    <string name="opt_wifi">Ajustes Wi-Fi de la cámara</string>
+    <string name="opt_rescan">Volver a leer la tarjeta</string>
+    <string name="opt_speed">Prueba de velocidad (diagnóstico)</string>
+    <string name="opt_log">Registro de actividad</string>
+    <string name="opt_about">Acerca de</string>
+    <string name="opt_profile">Cambiar cuenta</string>
+    <string name="opt_shot">Captura de pantalla (en 5 s)</string>
+    <string name="opt_exit">Salir de la app</string>
+    <string name="shot_saved">Pantalla guardada en %s</string>
+    <string name="prof_default">Yo</string>
+    <string name="prof_title">Cambiar cuenta</string>
+    <string name="prof_title_choose">¿Quién eres?</string>
+    <string name="prof_move">Moverse</string>
+    <string name="prof_manage">Gestionar cuentas</string>
+    <string name="prof_refused">No se puede cambiar de cuenta: %s</string>
+
+    <string name="act_review">Revisar</string>
+    <string name="home_vetoed">Marcadas «no subir»: %d</string>
+    <string name="rev_day_pos">Día %1$d de %2$d</string>
+    <string name="rev_veto">No subir</string>
+    <string name="rev_allow">Sí subir</string>
+    <string name="rev_day_veto">Todo el día: no</string>
+    <string name="rev_day_allow">Todo el día: sí</string>
+    <string name="rev_badge">× No subir</string>
+    <string name="rev_will">se subirá</string>
+    <string name="rev_wont">NO se subirá</string>
+    <string name="rev_video">Vídeo</string>
+    <string name="rev_empty">No hay nada pendiente que revisar</string>
+    <string name="rev_refused">No se puede cambiar: %s</string>
+    <string name="about_text">Nextcloud Sync %1$s\nInformes y registro: NCSYNC en la tarjeta\nLas contraseñas de aplicación se guardan cifradas en la cámara</string>
+
+    <string name="confirm_battery">Batería al %d %%. ¿Subir igualmente?</string>
+    <string name="msg_refused">No se puede empezar: %s</string>
+
+    <string name="dur_min">%d min</string>
+    <string name="dur_h">%1$d h %2$d min</string>
+    <string name="dur_sec">%d s</string>
+
+    <!-- Counts: one/other -->
+    <plurals name="home_photos">
+        <item quantity="one">%1$d foto · %2$s</item>
+        <item quantity="other">%1$d fotos · %2$s</item>
+    </plurals>
+    <plurals name="done_uploaded">
+        <item quantity="one">%d subida</item>
+        <item quantity="other">%d subidas</item>
+    </plurals>
+    <plurals name="done_failed">
+        <item quantity="one">%d fallo</item>
+        <item quantity="other">%d fallos</item>
+    </plurals>
+    <plurals name="ph_connected">
+        <item quantity="one">● %d móvil conectado</item>
+        <item quantity="other">● %d móviles conectados</item>
+    </plurals>
+    <plurals name="rev_photos">
+        <item quantity="one">%d foto</item>
+        <item quantity="other">%d fotos</item>
+    </plurals>
+    <plurals name="rev_not_uploaded">
+        <item quantity="one">%d sin subir</item>
+        <item quantity="other">%d sin subir</item>
+    </plurals>
+</resources>

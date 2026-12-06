@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nextcloud Sync</string>
+
+    <!-- Header -->
+    <string name="wifi_on">Wi-Fi</string>
+    <string name="wifi_off">Wi-Fi off</string>
+    <string name="battery_pct">%d %%</string>
+
+    <!-- Footer keys -->
+    <string name="key_enter">ENTER</string>
+    <string name="key_menu">MENU</string>
+    <string name="act_upload">Upload</string>
+    <string name="act_options">Options</string>
+    <string name="act_phone">Phone</string>
+    <string name="act_exit">Exit</string>
+    <string name="act_pause">Pause</string>
+    <string name="act_resume">Resume</string>
+    <string name="act_list">View list</string>
+    <string name="act_stop_exit">Stop</string>
+    <string name="up_stopped_summary">Stopped: %1$d uploaded, %2$d pending</string>
+    <string name="act_done">Done</string>
+    <string name="act_new_pin">New PIN</string>
+    <string name="act_close_wifi">Close and turn Wi-Fi off</string>
+    <string name="act_choose">Choose</string>
+    <string name="act_back">Back</string>
+    <string name="act_yes">Yes, upload</string>
+    <string name="act_no">No</string>
+    <string name="act_rescan">Read card again</string>
+
+    <!-- Home -->
+    <string name="home_ready">READY TO UPLOAD</string>
+    <string name="home_nothing">ALL UPLOADED</string>
+    <string name="home_reading">READING THE CARD</string>
+    <string name="home_setup">SET UP FIRST</string>
+    <string name="home_error">STOPPED ON AN ERROR</string>
+    <string name="home_done">LAST UPLOAD</string>
+    <string name="home_wait_wifi">TURNING ON WI-FI</string>
+    <string name="home_none">Nothing pending</string>
+    <string name="home_nothing_vetoed">NOTHING TO UPLOAD</string>
+    <string name="home_eta">Estimated time: about %s</string>
+    <string name="home_setup_hint">Press ▶ to set it up from your phone</string>
+    <string name="home_by_rule">PENDING BY RULE</string>
+    <string name="home_no_rules">No rules yet: add them from your phone (▶)</string>
+    <string name="home_skipped">Not covered by any rule: %d</string>
+    <string name="rule_open">open</string>
+    <string name="rule_any">any date</string>
+    <string name="rule_off">(off)</string>
+    <string name="battery_warn">Battery %d %%: charge soon</string>
+
+    <!-- Upload -->
+    <string name="up_of_mb">%1$s of %2$s · %3$d %%</string>
+    <string name="up_speed">%s/s</string>
+    <string name="up_signal">Wi-Fi %1$s %2$d dBm · %3$d Mbps</string>
+    <string name="up_signal_weak">Weak signal: move the camera closer to the router</string>
+    <string name="up_left">About %s left</string>
+    <string name="up_connecting">Connecting…</string>
+    <string name="up_waiting_wifi">Waiting for Wi-Fi…</string>
+    <string name="up_pausing">Pausing after this file…</string>
+    <string name="up_paused">Paused</string>
+    <string name="up_dest">→ %1$s · account %2$s</string>
+    <string name="up_file_sizes">%1$s / %2$s</string>
+    <string name="tile_uploaded">Uploaded</string>
+    <string name="tile_pending">Pending</string>
+    <string name="tile_already">Already there</string>
+    <string name="tile_failed">Failed</string>
+    <string name="up_done">Finished</string>
+    <string name="up_stopped">Stopped</string>
+    <string name="up_error">Stopped on an error</string>
+    <string name="up_recent">Latest activity</string>
+
+    <!-- Phone setup -->
+    <string name="ph_step1">1 · OPEN ON YOUR PHONE</string>
+    <string name="ph_step2">2 · TYPE THE PIN</string>
+    <string name="ph_note">Your phone must be on the same Wi-Fi network. The PIN changes every time.</string>
+    <string name="ph_connected_none">○ No phone connected</string>
+    <string name="ph_connecting">Connecting to Wi-Fi…</string>
+    <string name="ph_no_wifi">No Wi-Fi. MENU: camera Wi-Fi settings</string>
+    <string name="internal_low">The camera\'s internal memory is almost full (%d KB free): settings may not be saved</string>
+    <string name="ph_closed_idle">Phone page closed after 2 minutes without use</string>
+
+    <!-- Options -->
+    <string name="opt_title">Options</string>
+    <string name="opt_size">Screen size:  ◀ %d %% ▶</string>
+    <string name="opt_panel">Screen off while uploading:  ◀ %s ▶</string>
+    <string name="opt_parallel">Uploads at a time:  ◀ %d ▶</string>
+    <string name="opt_plugged">Plugged in (no battery saving):  ◀ %s ▶</string>
+    <string name="up_also">+ %1$s %2$d %%</string>
+    <string name="opt_order">Upload order:  ◀ %s ▶</string>
+    <string name="order_date">By date</string>
+    <string name="order_jpg_first">JPG first, then RAW</string>
+    <string name="up_stopping">Stopping…</string>
+    <string name="opt_tls">Upload encryption:  ◀ %s ▶</string>
+    <string name="tls_auto">Automatic (fast, with fallback)</string>
+    <string name="tls_native">Fast (built-in)</string>
+    <string name="tls_bc">Compatible (BouncyCastle)</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="opt_wifi">Camera Wi-Fi settings</string>
+    <string name="opt_rescan">Read the card again</string>
+    <string name="opt_speed">Speed test (diagnostics)</string>
+    <string name="opt_log">Activity log</string>
+    <string name="opt_about">About</string>
+    <string name="opt_profile">Change account</string>
+    <string name="opt_shot">Screenshot (in 5 s)</string>
+    <string name="opt_exit">Exit the app</string>
+    <string name="shot_saved">Screen saved as %s</string>
+    <string name="prof_default">Me</string>
+    <string name="prof_title">Change account</string>
+    <string name="prof_title_choose">Who\'s uploading?</string>
+    <string name="prof_move">Move</string>
+    <string name="prof_manage">Manage accounts</string>
+    <string name="prof_refused">Cannot change the account: %s</string>
+
+    <string name="act_review">Review</string>
+    <string name="home_vetoed">Marked \'don\'t upload\': %d</string>
+    <string name="rev_day_pos">Day %1$d of %2$d</string>
+    <string name="rev_veto">Don\'t upload</string>
+    <string name="rev_allow">Upload</string>
+    <string name="rev_day_veto">Whole day: no</string>
+    <string name="rev_day_allow">Whole day: yes</string>
+    <string name="rev_badge">× Don\'t upload</string>
+    <string name="rev_will">will be uploaded</string>
+    <string name="rev_wont">will NOT be uploaded</string>
+    <string name="rev_video">Video</string>
+    <string name="rev_empty">Nothing pending to review</string>
+    <string name="rev_refused">Cannot change: %s</string>
+    <string name="about_text">Nextcloud Sync %1$s\nReports and log: NCSYNC on the card\nApp passwords are stored encrypted in the camera</string>
+
+    <!-- Confirm / messages -->
+    <string name="confirm_battery">Battery at %d %%. Upload anyway?</string>
+    <string name="msg_refused">Cannot start: %s</string>
+
+    <!-- Durations -->
+    <string name="dur_min">%d min</string>
+    <string name="dur_h">%1$d h %2$d min</string>
+    <string name="dur_sec">%d s</string>
+
+    <!-- Counts: one/other -->
+    <plurals name="home_photos">
+        <item quantity="one">%1$d photo · %2$s</item>
+        <item quantity="other">%1$d photos · %2$s</item>
+    </plurals>
+    <plurals name="done_uploaded">
+        <item quantity="one">%d uploaded</item>
+        <item quantity="other">%d uploaded</item>
+    </plurals>
+    <plurals name="done_failed">
+        <item quantity="one">%d failed</item>
+        <item quantity="other">%d failed</item>
+    </plurals>
+    <plurals name="ph_connected">
+        <item quantity="one">● %d phone connected</item>
+        <item quantity="other">● %d phones connected</item>
+    </plurals>
+    <plurals name="rev_photos">
+        <item quantity="one">%d photo</item>
+        <item quantity="other">%d photos</item>
+    </plurals>
+    <plurals name="rev_not_uploaded">
+        <item quantity="one">%d not uploaded</item>
+        <item quantity="other">%d not uploaded</item>
+    </plurals>
+</resources>

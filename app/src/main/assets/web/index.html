@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Nextcloud Sync · RX100 V</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="top-row">
+      <div>
+        <div class="sub" id="device">RX100 V</div>
+        <h1 id="title">Nextcloud Sync</h1>
+      </div>
+      <span class="pill" id="conn"></span>
+    </div>
+  </header>
+
+  <!-- Who uses the camera: the active profile's rules are the ones used (Estado and Reglas) -->
+  <div class="profiles hidden" id="profile-bar"></div>
+
+  <!-- PIN -->
+  <main id="login" class="view hidden">
+    <section class="card">
+      <h2 data-t="loginTitle"></h2>
+      <p class="muted" data-t="loginHint"></p>
+      <form id="login-form" autocomplete="off">
+        <input id="pin" class="pin" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="one-time-code" placeholder="000 000">
+        <button class="btn primary" type="submit" data-t="loginBtn"></button>
+      </form>
+      <p class="error" id="login-error"></p>
+    </section>
+    <section class="card warn"><p data-t="plainHttp"></p></section>
+    <p class="app-version"></p>
+  </main>
+
+  <!-- Estado -->
+  <main id="tab-status" class="view hidden">
+    <section class="card" id="status-card">
+      <div class="label" id="st-label"></div>
+      <div class="muted" id="st-speed"></div>
+      <div class="big" id="st-count"></div>
+      <div class="bar"><div id="st-bar"></div></div>
+      <div class="muted small" id="st-file"></div>
+      <p class="error" id="st-error"></p>
+      <div class="buttons" id="st-buttons"></div>
+    </section>
+    <div class="tiles">
+      <div class="tile"><div class="num ok" id="t-up">0</div><div class="muted" data-t="tUploaded"></div></div>
+      <div class="tile"><div class="num" id="t-pend">0</div><div class="muted" data-t="tPending"></div></div>
+      <div class="tile"><div class="num amber" id="t-fail">0</div><div class="muted" data-t="tFailed"></div></div>
+    </div>
+    <section class="card" id="review-card">
+      <button class="review-head" id="review-toggle" aria-expanded="false">
+        <span class="review-titles"><span class="label" data-t="reviewTitle"></span><span class="muted small" id="review-sum"></span></span>
+        <svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div id="review-body" class="hidden">
+        <p class="muted small" data-t="reviewHint"></p>
+        <div class="days" id="review-days"></div>
+        <div class="row-between">
+          <span class="muted small" id="review-day-sum"></span>
+          <button class="btn small" id="review-day-all"></button>
+        </div>
+        <div class="shots" id="review-grid"></div>
+      </div>
+    </section>
+    <section class="card" id="wifi-card">
+      <div class="label" data-t="wifiTitle"></div>
+      <p class="muted small" data-t="wifiHelp"></p>
+      <div class="buttons"><button class="btn" id="wifi-test" data-t="wifiTest"></button></div>
+      <div class="muted" id="wifi-result"></div>
+    </section>
+    <section class="card" id="problems-card">
+      <div class="label amber" data-t="problems"></div>
+      <ul id="problems"></ul>
+    </section>
+    <section class="card">
+      <div class="label" data-t="activity"></div>
+      <ol class="log" id="log"></ol>
+      <a class="link" href="/api/report/LOG.TXT" download="LOG.TXT" data-t="downloadLog"></a>
+    </section>
+    <p class="app-version"></p>
+  </main>
+
+  <!-- Servidores y cuentas -->
+  <main id="tab-accounts" class="view hidden">
+    <div class="row-between">
+      <h2 data-t="serversTitle"></h2>
+      <button class="btn add-server" id="add-server"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-t="addServer"></span></button>
+    </div>
+    <p class="muted" data-t="accountsHint"></p>
+    <div id="servers"></div>
+    <section class="card warn"><p data-t="plainHttp"></p></section>
+    <p class="app-version"></p>
+  </main>
+
+  <!-- Reglas -->
+  <main id="tab-rules" class="view hidden">
+    <div class="row-between">
+      <h2 id="rules-title" data-t="rulesTitle"></h2>
+      <button class="btn round" id="add-rule" aria-label="+">+</button>
+    </div>
+    <p class="muted" data-t="rulesHint"></p>
+    <div id="rules"></div>
+
+    <p class="app-version"></p>
+  </main>
+
+  <nav class="tabs hidden" id="tabs">
+    <button data-tab="status" class="active">
+      <svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+      <span data-t="tabStatus"></span>
+    </button>
+    <button data-tab="accounts">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      <span data-t="tabAccounts"></span>
+    </button>
+    <button data-tab="rules">
+      <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+      <span data-t="tabRules"></span>
+    </button>
+  </nav>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>

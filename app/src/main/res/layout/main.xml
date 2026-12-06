@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 640x480, dark. One activity; the screens below are shown one at a time. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:background="@color/bg"
+    android:orientation="vertical">
+
+    <!-- Header: logo, profile, Wi-Fi + battery -->
+    <LinearLayout
+        android:id="@+id/header"
+        android:layout_width="fill_parent"
+        android:layout_height="48dp"
+        android:background="@drawable/bar_top"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp">
+
+        <!-- The mark only (no title: the profile, Wi-Fi and battery need the room at the UI scale) -->
+        <ImageView
+            android:id="@+id/logo"
+            android:layout_width="66dp"
+            android:layout_height="33dp"
+            android:contentDescription="@string/app_name" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- Active profile: coloured initial + name -->
+        <TextView
+            android:id="@+id/profile_initial"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_marginRight="6dp"
+            android:gravity="center"
+            android:textColor="#ffffff"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/profile_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="18dp"
+            android:ellipsize="end"
+            android:maxWidth="140dp"
+            android:singleLine="true"
+            android:textColor="@color/text"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/wifi_icon"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_marginRight="6dp" />
+
+        <TextView
+            android:id="@+id/wifi_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="18dp"
+            android:textColor="@color/text2"
+            android:textSize="16sp" />
+
+        <ImageView
+            android:id="@+id/battery_icon"
+            android:layout_width="28dp"
+            android:layout_height="16dp"
+            android:layout_marginRight="6dp" />
+
+        <TextView
+            android:id="@+id/battery_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="fill_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <include android:id="@+id/screen_home" layout="@layout/screen_home" />
+        <include android:id="@+id/screen_upload" layout="@layout/screen_upload" />
+        <include android:id="@+id/screen_phone" layout="@layout/screen_phone" />
+        <include android:id="@+id/screen_options" layout="@layout/screen_options" />
+        <include android:id="@+id/screen_profile" layout="@layout/screen_profile" />
+        <include android:id="@+id/screen_review" layout="@layout/screen_review" />
+
+        <!-- Confirmation / message overlay -->
+        <LinearLayout
+            android:id="@+id/overlay"
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:background="#cc0b0f14"
+            android:gravity="center"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/overlay_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="32dp"
+                android:background="@drawable/card_warning"
+                android:gravity="center"
+                android:lineSpacingExtra="4dp"
+                android:padding="24dp"
+                android:textColor="@color/text"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Footer: key-hint chips, filled in by the screen -->
+    <LinearLayout
+        android:id="@+id/footer"
+        android:layout_width="fill_parent"
+        android:layout_height="52dp"
+        android:background="@drawable/bar_bottom"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp" />
+</LinearLayout>

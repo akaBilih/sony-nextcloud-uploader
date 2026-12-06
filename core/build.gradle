@@ -1,0 +1,27 @@
+plugins {
+    id 'java-library'
+}
+
+java {
+    // Dalvik on API 10: Java 8 bytecode is fine (D8 desugars it), but avoid Java 8 *library* APIs
+    // (streams, java.time, StandardCharsets...) in this module.
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+dependencies {
+    api project(path: ':bc', configuration: 'relocated')
+    testImplementation 'junit:junit:4.13.2'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+test {
+    // The live tests need outbound HTTPS; skip them with -PofflineTests
+    systemProperty 'ncupload.offline', providers.gradleProperty('offlineTests').isPresent()
+    // A card made by tools/make-test-card.ps1: ./gradlew :core:test -PtestCard=D:\\
+    systemProperty 'ncupload.testcard', providers.gradleProperty('testCard').getOrElse('')
+    testLogging { events 'passed', 'failed', 'skipped'; showStandardStreams = true; exceptionFormat 'full' }
+}
