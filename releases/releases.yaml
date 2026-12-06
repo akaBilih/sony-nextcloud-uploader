@@ -16,4 +16,4 @@
 version: 1.0.0
 url: https://raw.githubusercontent.com/akaBilih/sony-nextcloud-uploader/main/releases/nextcloud-sync-1.0.0.apk
 date: 2026-12-06
-desc: First public version: date-range rules per account, setup from the phone, two uploads at a time, immediate Stop
+desc: First public version. Date-range rules per account, setup from the phone, two uploads at a time, immediate Stop
